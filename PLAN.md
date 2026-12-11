@@ -15,7 +15,16 @@ The experience combines the personal diary of Letterboxd, the associative discov
 
 # 01. Project foundation
 
-## Current status
+## Implementation ledger
+
+[Original 2,044-line specification](https://github.com/Aqualy/Forme/blob/dcfc9d8307bbdb7394414a17f48906a66a7f971b/PLAN.md) · [Evidence and next actions](HANDOFF.md)
+
+- 11 Dec 2026 · dcfc9d8 preserved both documents byte-for-byte before edits. GitHub public and writable. Project-scoped MCP available. Empty database inspection found PostgreSQL 17.12, zero application tables, migrations, public policies and accounts. Email and Google enabled, email auto-confirm enabled. API 37 AVD and WHPX present.
+- External gates remain open for approval, freeze exception, Digitap deadline and format, tester status, genuine reviews, phone and submission. No permission to submit externally.
+- Stage 0 · Planning pack built. Two pages each in both PDF exports, rendered and checked. Both studies fit a 360 px browser. Teacher decisions pending.
+- Stages 0–12 tracked below. Historical observations in the specification are retained for context.
+
+## Planning baseline (before implementation)
 
 | Item | Status |
 |---|---|
@@ -2003,8 +2012,8 @@ Record a complete backup demonstration before the examination.
 - [x] New GitHub repository exists.
 - [x] Repository is currently public.
 - [ ] Teacher API approval confirmed.
-- [ ] Complete planning documentation committed.
-- [ ] Actual moodboard and wireframes exported.
+- [x] Complete planning documentation committed.
+- [x] Actual moodboard and wireframes exported.
 - [ ] Meaningful implementation commits pushed.
 - [ ] Add `wimva` if repository visibility changes to private.
 - [ ] Google tester registered when required.

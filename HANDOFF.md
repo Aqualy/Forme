@@ -1,3 +1,11 @@
+# Forme implementation log
+
+Tiebo explicitly started implementation on 11 December. Work only in Forme. Check PLAN, Git and live Supabase before resuming. No external submission.
+
+- dcfc9d8 · Original documents pushed. MCP reads work after Full Access. Supabase CLI is signed out. Project reference and publishable key verified via Auth settings. Inspected Moon browser flow. No database changes. Next up are approval documents and the Expo foundation.
+
+## Original restart context (superseded by the start instruction)
+
 # Forme restart handoff | 11 December 2026
 
 **Paused before implementation.** A restart is not a request to begin. Wait for Tiebo to explicitly start the autonomous run. No persistent goal has been activated.
