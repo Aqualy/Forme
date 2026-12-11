@@ -10,6 +10,8 @@ Tiebo explicitly started implementation on 11 December. Work only in Forme. Chec
 
 - 52d8585 · Stage 2. Tabs, icon, states and fonts. Tested default and 329 dp Android at 150% and dark. TS, lint and three tests passed. No database changes. Next · Validate database with two identities, then compare hosted grants.
 
+- d6386e2 · Stage 3. Explore → poster → Lembrée → Look closer. Android live data, button zoom and airplane mode retained content. Original record returned 200 via curl. Eight tests, lint and TS passed. No DB changes. Next · Exercise email lifecycle and validate browser callbacks. No consent or physical-phone result yet.
+
 ## Original restart context (superseded by the start instruction)
 
 # Forme restart handoff | 11 December 2026
