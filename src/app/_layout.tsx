@@ -7,12 +7,15 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useReducedMotion } from 'react-native-reanimated';
 import { ThemeProvider, usePalette, useTypefaces, layout } from '@/theme';
 import Launch from '@/components/Launch';
+import { SessionProvider, useSession } from '@/features/auth/Session';
 function Routes() {
+  const { session, ready, reset } = useSession();
+  const signed = !!session && !reset;
   useLifecycle();
   const c = usePalette(),
     reduce = useReducedMotion();
   const [loaded, error] = useTypefaces();
-  if (!loaded && !error) return <Launch />;
+  if (!ready || (!loaded && !error)) return <Launch />;
   return (
     <>
       <StatusBar style={c.dark ? 'light' : 'dark'} />
@@ -22,7 +25,16 @@ function Routes() {
           contentStyle: { backgroundColor: c.paper },
           animation: reduce ? 'none' : 'default',
         }}
-      />
+      >
+        <Stack.Protected guard={signed}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="object/[id]" />
+          <Stack.Screen name="settings/index" />
+        </Stack.Protected>
+        <Stack.Protected guard={!signed}>
+          <Stack.Screen name="(auth)/welcome" />
+        </Stack.Protected>
+      </Stack>
     </>
   );
 }
@@ -31,7 +43,9 @@ export default function Root() {
     <GestureHandlerRootView style={layout.fill}>
       <ThemeProvider choice="system">
         <QueryClientProvider client={queries}>
-          <Routes />
+          <SessionProvider>
+            <Routes />
+          </SessionProvider>
         </QueryClientProvider>
       </ThemeProvider>
     </GestureHandlerRootView>
