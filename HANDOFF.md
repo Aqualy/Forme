@@ -6,6 +6,8 @@ Tiebo explicitly started implementation on 11 December. Work only in Forme. Chec
 
 - 9f969b5 · Stage 0. Open docs/moodboard and docs/wireframes offline. Two pages each, 360 px widths tested. No database changes. Academic approval pending. Next · Verify tabs and accessible controls on Android.
 
+- 42a70c9 · Stage 1. SDK 58 opens in Expo Go on API 37. Doctor 20/20, TS, lint and identity test passed. No database changes. iPhone pending. Next · Test live search, attribution, image errors and retry.
+
 ## Original restart context (superseded by the start instruction)
 
 # Forme restart handoff | 11 December 2026

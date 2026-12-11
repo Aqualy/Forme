@@ -5,11 +5,13 @@
   "dependencies": {
     "@expo-google-fonts/source-serif-4": "0.4.2",
     "@expo-google-fonts/space-grotesk": "0.4.1",
+    "@noble/hashes": "2.5.0",
     "@react-native-community/datetimepicker": "9.2.1",
     "@react-native-community/netinfo": "12.0.1",
     "@supabase/supabase-js": "2.120.0",
     "@tanstack/react-query": "5.108.7",
     "expo": "~58.1.2",
+    "expo-asset": "~58.0.21",
     "expo-auth-session": "~58.0.20",
     "expo-constants": "~58.0.16",
     "expo-crypto": "~58.0.9",
