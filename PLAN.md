@@ -24,6 +24,7 @@ The experience combines the personal diary of Letterboxd, the associative discov
 - Stage 0 · Planning pack built. Two pages each in both PDF exports, rendered and checked. Both studies fit a 360 px browser. Teacher decisions pending.
 - Stage 1 · Expo SDK 58.1.2, Router, strict TS, Jest/RNTL, development and APK profiles. Matched react-dom to React 19.3.0 to resolve npm peer drift. API 37 Expo Go 58.0.6 displayed identity. TS, lint, render test and 20/20 Doctor checks passed.
 - Stage 2 · Three persistent tabs, theme, symbols, font licensing, state controls and launch identity. Verified default and reduced Android viewport, dark mode and 1.5 font scale. Image components follow with live data.
+- Stage 3 · Live Cleveland search, object details, pinch and button zoom, attribution, request cancellation, backoff and public SQLite cache. Android loaded 143846 and retained it through airplane mode. Museum URL returned 200 independently. Chrome first-run interrupted the emulator browser check. Eight tests passed.
 - Stages 0–12 tracked below. Historical observations in the specification are retained for context.
 
 ## Planning baseline (before implementation)

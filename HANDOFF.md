@@ -8,6 +8,8 @@ Tiebo explicitly started implementation on 11 December. Work only in Forme. Chec
 
 - 42a70c9 · Stage 1. SDK 58 opens in Expo Go on API 37. Doctor 20/20, TS, lint and identity test passed. No database changes. iPhone pending. Next · Test live search, attribution, image errors and retry.
 
+- 52d8585 · Stage 2. Tabs, icon, states and fonts. Tested default and 329 dp Android at 150% and dark. TS, lint and three tests passed. No database changes. Next · Validate database with two identities, then compare hosted grants.
+
 ## Original restart context (superseded by the start instruction)
 
 # Forme restart handoff | 11 December 2026
