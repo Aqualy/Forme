@@ -1,0 +1,9 @@
+.work
+.expo
+dist
+coverage
+src/types/database.ts
+docs
+.agents
+supabase/.temp
+package-lock.json

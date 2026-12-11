@@ -4,6 +4,8 @@ Tiebo explicitly started implementation on 11 December. Work only in Forme. Chec
 
 - dcfc9d8 · Original documents pushed. MCP reads work after Full Access. Supabase CLI is signed out. Project reference and publishable key verified via Auth settings. Inspected Moon browser flow. No database changes. Next up are approval documents and the Expo foundation.
 
+- 9f969b5 · Stage 0. Open docs/moodboard and docs/wireframes offline. Two pages each, 360 px widths tested. No database changes. Academic approval pending. Next · Verify tabs and accessible controls on Android.
+
 ## Original restart context (superseded by the start instruction)
 
 # Forme restart handoff | 11 December 2026

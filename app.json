@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Forme",
+    "slug": "forme",
+    "scheme": "forme",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "be.aqualy.forme",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "be.aqualy.forme",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive.png",
+        "backgroundColor": "#FF502B"
+      },
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-secure-store",
+      "expo-sqlite",
+      "expo-web-browser",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F7F5EE",
+          "image": "./assets/symbol.png",
+          "imageWidth": 132,
+          "dark": {
+            "backgroundColor": "#171714",
+            "image": "./assets/symbol.png"
+          }
+        }
+      ],
+      "expo-image",
+      "@react-native-community/datetimepicker"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

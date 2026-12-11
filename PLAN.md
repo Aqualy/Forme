@@ -22,6 +22,7 @@ The experience combines the personal diary of Letterboxd, the associative discov
 - 11 Dec 2026 · dcfc9d8 preserved both documents byte-for-byte before edits. GitHub public and writable. Project-scoped MCP available. Empty database inspection found PostgreSQL 17.12, zero application tables, migrations, public policies and accounts. Email and Google enabled, email auto-confirm enabled. API 37 AVD and WHPX present.
 - External gates remain open for approval, freeze exception, Digitap deadline and format, tester status, genuine reviews, phone and submission. No permission to submit externally.
 - Stage 0 · Planning pack built. Two pages each in both PDF exports, rendered and checked. Both studies fit a 360 px browser. Teacher decisions pending.
+- Stage 1 · Expo SDK 58.1.2, Router, strict TS, Jest/RNTL, development and APK profiles. Matched react-dom to React 19.3.0 to resolve npm peer drift. API 37 Expo Go 58.0.6 displayed identity. TS, lint, render test and 20/20 Doctor checks passed.
 - Stages 0–12 tracked below. Historical observations in the specification are retained for context.
 
 ## Planning baseline (before implementation)

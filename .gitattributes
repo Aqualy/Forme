@@ -4,3 +4,4 @@
 *.jpg binary
 *.ttf binary
 .agents/** -text
+assets/*-OFL.txt -whitespace
