@@ -50,6 +50,8 @@
 
 ## Verification notes
 
+- Local review copy `Forme-9e9e55e.zip` contains the 169 tracked files at `9e9e55e` inside Forme/. Each extracted file matched its Git blob. The extract passed npm ci, typecheck, lint and 39 tests. The ZIP is ignored and has not been submitted. Refresh from the final approved commit if anything changes. Android welcome artwork changed at normal motion and stayed still over 19 seconds with reduced motion after restart. Restored the emulator settings.
+
 - Retested `efc8845` after the restyle. TypeScript, lint, 39 Jest tests, catalogue validation, seeded PGlite checks and separate Android and iOS Hermes exports passed. On Android API 37, dark mode and 150% text were checked on Welcome, email login, Discover, compact Explore, Saved, the Braun object, Log and Settings. A 3.5-star draft was discarded at the confirmation prompt. Signed out and restored light mode and normal text. Repeat with the remaining screens and assistive technologies.
 
 - The checkpoint was extracted with `git archive` into an ignored directory. No environment file, dependencies or generated SQL batches were included. On the `5de32b8` extract, `npm ci`, TypeScript, lint, all 16 Jest tests, catalogue validation and PGlite migration, seed replay and isolation checks passed. The [local check sequence](README.md#verify-locally) recreates the seed before running the in-memory database tests. This is a development check, separate from the final source ZIP and phone rehearsal.

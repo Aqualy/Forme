@@ -41,6 +41,7 @@ The experience combines the personal diary of Letterboxd, the associative discov
 - Stage 11 checks so far · `39645c9` makes the log sheet wait for the favourite state so a save can never drop a favourite, and tests the rating control. Archive, diary, Taste and the log sheet were inspected in dark appearance at 1.5 font scale on Android without clipped controls, then the device was returned to 1.0 and light. `expo export` produced Hermes bundles for iOS and Android. The catalogue build and the seeded PGlite suite passed again. TypeScript, lint and 37 Jest tests passed. Expo Doctor reports one failed check: expo 58.1.3, expo-dev-client 58.0.23, expo-router 58.1.0 and expo-sqlite 58.0.19 are available. They were not installed because the router change is a minor version and the emulator runs Expo Go 58.0.6. Decide and retest before the freeze. Still open in Stage 11: iPhone, TalkBack and VoiceOver, slow network, image memory, reduced motion and the npm audit review. Stage 10 has no reviewers yet and its feedback sections stay empty.
 - Stage 11 account and source checks · On Android the device was signed out, signed in with the second disposable account and showed zero reading progress and empty Saved, Diary, Lists and Taste, then returned to the first account with its Archive tab and data. A `git archive` of `a3c01fe` extracted without environment files, dependencies or local work, and passed `npm ci`, TypeScript, lint and 37 Jest tests. A throttled emulator network returned Explore results before the first reading at five seconds, so slow-network behaviour is still unmeasured. No dependencies were unused. This is a development check, separate from the final submission ZIP.
 - Stage 11 post-restyle checks · `efc8845` passed TypeScript, lint, 39 tests, 335-record validation, seeded PGlite checks and both native platform exports. Checked dark appearance and 150% text on Android across Welcome, email login, Discover, compact Explore, Saved, Braun T 52, Log and Settings. See HANDOFF for limits. The full phone rehearsal and genuine review remain open.
+- Stage 11 and 12 checks · The Android welcome artwork changed with normal motion and stayed unchanged over 19 seconds with reduced motion after relaunch. Restored emulator settings. The local source ZIP for `9e9e55e` passed extraction, comparison of all 169 Git blobs, npm ci, typecheck, lint and all 39 tests. Repackage if the source changes after review.
 - Stages 0–12 tracked below. Historical observations in the specification are retained for context.
 
 ## Planning baseline (before implementation)
@@ -2040,8 +2041,8 @@ Record a complete backup demonstration before the examination.
 - [x] Cross-account RLS tests passed.
 - [x] README contains installation and API instructions.
 - [ ] Application tested on a physical smartphone.
-- [ ] Full codebase ZIP produced without `node_modules`, secrets or build artefacts.
-- [ ] ZIP extracted and installation verified.
+- [x] Full codebase ZIP produced without `node_modules`, secrets or build artefacts.
+- [x] ZIP extracted and installation verified.
 - [ ] Presentation uploaded.
 - [ ] Demo video uploaded.
 - [ ] GitHub link submitted through Digitap.
