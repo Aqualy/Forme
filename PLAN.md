@@ -31,6 +31,7 @@ The experience combines the personal diary of Letterboxd, the associative discov
 - Stage 5 · Email auth, recovery, confirmation links, implicit browser flow, protected routes, AES-GCM SQLite storage backed by SecureStore. Email login, cold restoration and logout observed on Android. Expo Go returned the standalone scheme initially, so the app falls back to the runtime Expo host. Verified exp://127.0.0.1:8081/--/auth and /--/recovery via Android reverse forwarding, and independently verified Google authorization 302 with the Supabase callback. Chrome first-run prevented consent and cancellation verification. Allowlist on the actual iPhone network, email delivery and tester status unconfirmed.
 - Stage 6 · 335 published designs across ten disciplines, 84 graphic / type / poster / editorial and 107 furniture / product. Three complete issues, 18 distinct designs and 22 cross-disciplinary links. Reviewed imagery, checked all published image URLs twice, retained 141 potential duplicates for edition-level review with no automatic merges. Cleveland supplies a web derivative in place of a separate thumbnail. Verified the authenticated ID-only Edge Function for accepted, repeated, malformed and excluded records. Hosted two-account checks passed after import. Rights, coverage and replay instructions live in catalogue/. Academic approval remains separate.
 - Stage 7 started · Typed public and account-scoped repositories, query hooks, a server-confirmed favourite control and zero-based progress helpers are ready for integration. Archive membership stays in memory. The UI still shows first-use Discover and Archive screens, live-only Explore and live object details. Next implement Attention and issue navigation. Stages 8–12 remain open.
+- Fresh-session checkpoint · `fad655e` catalogue and `5de32b8` query and progress modules pushed. A clean Git archive of `5de32b8` passed npm ci, TypeScript, lint, 16 Jest tests, the catalogue build and seeded local RLS replay. The handoff, launch guide and testing instructions now describe the actual state. The development extract is separate from the final submission. Review npm audit findings for glob and minimatch during Stage 11.
 - Stages 0–12 tracked below. Historical observations in the specification are retained for context.
 
 ## Planning baseline (before implementation)
@@ -51,7 +52,7 @@ The experience combines the personal diary of Letterboxd, the associative discov
 | Google OAuth | Configured per Tiebo on 2026-12-11. Forme sign-in and tester status unverified |
 | Physical smartphone testing | Outstanding |
 
-Read [HANDOFF.md](HANDOFF.md) for the latest restart context. This is a planning deliverable. The documentation below defines the contents and implementation decisions for the repository. No application files, database tables or Git commits have been created during this planning phase.
+The table above records the initial planning state. See the [implementation ledger](#implementation-ledger) and [HANDOFF.md](HANDOFF.md) for the current application, database and Git history.
 
 ## Course findings
 
@@ -1974,7 +1975,7 @@ An Expo Go demonstration needs no Apple Developer membership. Test campus connec
 | Classmates | Provide genuine design review feedback |
 | Presentation | Perform the live demonstration and personal reflection |
 
-The Supabase MCP configuration can reduce database setup work once its tools are available to the implementation session. It cannot replace Google account consent or physical-device interaction.
+Project-scoped Supabase MCP was verified during implementation. Google account consent and physical-device interaction remain separate checks.
 
 ---
 
@@ -2028,7 +2029,7 @@ Record a complete backup demonstration before the examination.
 - [ ] Google tester registered when required.
 - [x] Supabase settings, favourites and progress verified through independent clients. Native cross-device rehearsal remains open.
 - [x] Cross-account RLS tests passed.
-- [ ] README contains installation and API instructions.
+- [x] README contains installation and API instructions.
 - [ ] Application tested on a physical smartphone.
 - [ ] Full codebase ZIP produced without `node_modules`, secrets or build artefacts.
 - [ ] ZIP extracted and installation verified.

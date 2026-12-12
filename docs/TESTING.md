@@ -1,5 +1,20 @@
 # TESTING.md — Verification strategy
 
+## Current evidence
+
+The [handoff](../HANDOFF.md) lists the last verified commit for each increment. Record emulator, client, database and real-phone observations separately. A passing database test does not verify a native screen.
+
+### Repeat the passing checks
+
+From the repository root, install the lockfile with `npm ci` on a new checkout. Run `npm run typecheck`, `npm run lint` and `npm test -- --runInBand`. Then run `npm run catalogue` before `npm run test:db -- --catalogue`. The latter replays migrations and generated batches in a local in-memory PostgreSQL instance, verifies anonymous and private permissions, and checks catalogue search and related records. No hosted database changes are made. `npm run test:db` alone omits the seeded catalogue.
+
+### Phone walkthrough for the current baseline
+
+1. Open a compatible Expo Go using [setup](SETUP.md). Confirm the welcome poster, introduction and authentication options at regular and enlarged font sizes. Try email login, close and reopen, then sign out in Archive → Settings. Check that the earlier user's data disappears.
+2. Open Explore and search for `poster`. Open the Lembrée Gallery object, inspect its complete image, zoom and reset, follow its museum and rights links, then go back. Verify the query and scroll position survive.
+3. With the object loaded, disconnect, read cached content and check the timestamp. Reconnect and refresh. Check both forced dark mode and follow-system colours where available.
+4. After the Stage 7 screens are wired, start Attention with an unused test identity. Open each side separately, save one, expand the connection, advance, restart and verify the same next pair on a second device. Complete and revisit all three issues. Verify account isolation by switching accounts. Record actual phone model, OS, SDK, commit, test date, elapsed time and observed failures. No account identifiers or session tokens belong in the record.
+
 ## Automated checks
 
 ```bash
@@ -7,6 +22,8 @@ npm ci
 npm run lint
 npx tsc --noEmit
 npm test -- --runInBand
+npm run catalogue
+npm run test:db -- --catalogue
 npx expo-doctor
 npx expo export --platform android
 npx expo export --platform ios

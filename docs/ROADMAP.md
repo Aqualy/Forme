@@ -1,5 +1,7 @@
 # ROADMAP.md — Implementation sequence
 
+See [the dated ledger](../PLAN.md#implementation-ledger) and [handoff](../HANDOFF.md) for verified features, commits, pending checks and the next step. This document describes the intended sequence.
+
 Each stage produces a working increment. Complete acceptance checks before progressing to dependent functionality.
 
 ## Stage 0 — Documentation and approval

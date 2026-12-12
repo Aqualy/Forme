@@ -1,5 +1,11 @@
 # Authentication and manual setup
 
+## Current installation · 12 December 2026
+
+Use the [README launch steps](../README.md) and [handoff](../HANDOFF.md) first. The existing project is already populated. Four migrations and the authenticated Cleveland import function are deployed. Do not apply a second baseline to this project. The project-scoped MCP connection worked even though the Supabase CLI was signed out.
+
+SDK 58 Expo Go on the Android emulator required a runtime host fallback in `src/features/auth/actions.ts`. After signing in by email, development Settings shows both return URIs without credentials. Verify the app’s actual auth and recovery routes against the Supabase allowlist. For a build use `forme://auth` and `forme://recovery`. Follow the Google section separately. Email login, cold restoration and logout passed on the emulator. Browser consent, the iPhone, delivery of recovery mail, SMTP and the tester list still need verification.
+
 ## Authentication architecture
 
 Use Supabase email/password and Google OAuth through the system browser.
@@ -160,4 +166,4 @@ An Expo Go demonstration needs no Apple Developer membership. Test campus connec
 | Classmates | Provide genuine design review feedback |
 | Presentation | Perform the live demonstration and personal reflection |
 
-The Supabase MCP configuration can reduce database setup work once its tools are available to the implementation session. It cannot replace Google account consent or physical-device interaction.
+Use Supabase MCP for scoped database operations. Google account consent and physical-device interaction remain separate checks.
