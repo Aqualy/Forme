@@ -36,15 +36,36 @@ export function explain(error: unknown) {
       return 'That email and password didn’t match. Please try again.';
     case 'email_not_confirmed':
       return 'Check your email to confirm your account first.';
+    case 'user_already_exists':
+    case 'email_exists':
+    case 'identity_already_exists':
+      return 'An account with this email already exists. Sign in instead, or continue with Google if you started there.';
     case 'weak_password':
       return 'Choose a longer password with a mix of characters.';
+    case 'same_password':
+      return 'Choose a password you have not used for this account.';
     case 'email_address_invalid':
+    case 'email_address_not_authorized':
     case 'validation_failed':
       return 'Check your email address and try again.';
+    case 'signup_disabled':
+    case 'email_provider_disabled':
+    case 'provider_disabled':
+      return 'New accounts cannot be created this way right now.';
     case 'over_email_send_rate_limit':
     case 'over_request_rate_limit':
       return 'Too many attempts. Wait a little before trying again.';
+    case 'user_banned':
+      return 'This account cannot sign in. Contact support.';
     default:
-      return 'Check your connection and try again.';
+      // A failure after the server answered is not a connection problem. Say so honestly.
+      return typeof error === 'object' && error && 'status' in error && Number(error.status) >= 400
+        ? 'That did not work. Check your details and try again.'
+        : 'Check your connection and try again.';
   }
+}
+// Development aid. Codes only: messages can contain an email address and never reach the log.
+export function describe(error: unknown) {
+  const e = (typeof error === 'object' && error ? error : {}) as Record<string, unknown>;
+  return [e.name, e.code, e.status].map((v) => String(v ?? '-')).join(' · ');
 }

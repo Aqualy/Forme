@@ -26,3 +26,13 @@ it('rejects expired, partial, denied, mixed and repeated token parameters', () =
     expect(() => callback(paths.auth + bad, paths)).toThrow();
   expect(callback(paths.recovery + fragment + '&type=recovery', paths)?.recovery).toBe(true);
 });
+
+it('explains an existing account and server refusals without blaming the connection', () => {
+  const { explain, describe } = jest.requireActual('@/features/auth/callback');
+  expect(explain({ code: 'user_already_exists', status: 422 })).toMatch(/already exists/);
+  expect(explain({ code: 'unexpected_failure', status: 500 })).toMatch(/did not work/);
+  expect(explain(new Error('Network request failed'))).toMatch(/connection/);
+  expect(
+    describe({ name: 'AuthApiError', code: 'email_exists', status: 422, message: 'a@b.c' }),
+  ).toBe('AuthApiError · email_exists · 422');
+});

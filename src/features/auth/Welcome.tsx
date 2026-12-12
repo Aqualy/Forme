@@ -20,7 +20,7 @@ import { useOnline } from '@/data/queries/public';
 import { configured } from '@/lib/supabase';
 import { useSession } from './Session';
 import { emailAction, google, signOut, type FormMode } from './actions';
-import { explain } from './callback';
+import { explain, describe } from './callback';
 const labels = {
   login: 'Sign in',
   signup: 'Create account',
@@ -81,6 +81,7 @@ export default function Welcome() {
       announce(note || 'Signed in');
       if (reset) finishReset();
     } catch (e) {
+      if (__DEV__) console.warn('Auth step failed · ' + (mode ?? 'google') + ' · ' + describe(e));
       const text = reset ? 'Could not update your password. Try a new link.' : explain(e);
       fail(text);
       announce(text);
