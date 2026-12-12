@@ -1,4 +1,10 @@
-import { useState, type PropsWithChildren, type Ref, type ComponentRef, type ReactNode } from 'react';
+import {
+  useState,
+  type PropsWithChildren,
+  type Ref,
+  type ComponentRef,
+  type ReactNode,
+} from 'react';
 import {
   AccessibilityInfo,
   ActivityIndicator,
@@ -52,6 +58,8 @@ const icons = {
   trash: { ios: 'trash', android: 'delete' },
   minus: { ios: 'minus', android: 'remove' },
   expand: { ios: 'arrow.up.left.and.arrow.down.right', android: 'open_in_full' },
+  edit: { ios: 'pencil', android: 'edit' },
+  calendar: { ios: 'calendar', android: 'calendar_today' },
 } as const;
 export type Glyph = keyof typeof icons;
 export function Icon({ name, color, size = 22 }: { name: Glyph; color?: string; size?: number }) {
@@ -105,15 +113,21 @@ export function Button({
   compact,
   style,
   busy,
+  accessibilityLabel,
   ...props
-}: Action & { icon?: Glyph; mode?: 'solid' | 'line' | 'text' | 'danger'; compact?: boolean }) {
+}: Action & {
+  icon?: Glyph;
+  mode?: 'solid' | 'line' | 'text' | 'danger';
+  compact?: boolean;
+  accessibilityLabel?: string;
+}) {
   const c = usePalette(),
     solid = mode === 'solid',
     color = solid ? c.paper : mode === 'danger' || props.selected ? c.accent : c.ink;
   return (
     <Hit
       {...props}
-      label={label}
+      label={accessibilityLabel ?? label}
       busy={busy}
       style={[
         s.button,
