@@ -13,7 +13,7 @@ From the repository root, install the lockfile with `npm ci` on a new checkout. 
 1. Open a compatible Expo Go using [setup](SETUP.md). Confirm the welcome poster, introduction and authentication options at regular and enlarged font sizes. Try email login, close and reopen, then sign out in Archive → Settings. Check that the earlier user's data disappears.
 2. Open Explore and search for `poster`. Open the Lembrée Gallery object, inspect its complete image, zoom and reset, follow its museum and rights links, then go back. Verify the query and scroll position survive.
 3. With the object loaded, disconnect, read cached content and check the timestamp. Reconnect and refresh. Check both forced dark mode and follow-system colours where available.
-4. After the Stage 7 screens are wired, start Attention with an unused test identity. Open each side separately, save one, expand the connection, advance, restart and verify the same next pair on a second device. Complete and revisit all three issues. Verify account isolation by switching accounts. Record actual phone model, OS, SDK, commit, test date, elapsed time and observed failures. No account identifiers or session tokens belong in the record.
+4. To verify the Stage 7 reader, start Attention with an unused test identity. Open each side separately, save one, expand the connection, advance, restart and verify the same next pair on a second device. Complete and revisit all three issues. Verify account isolation by switching accounts. Record actual phone model, OS, SDK, commit, test date, elapsed time and observed failures. No account identifiers or session tokens belong in the record.
 
 ## Automated checks
 
