@@ -17,7 +17,7 @@ The experience combines the personal diary of Letterboxd, the associative discov
 
 ## Implementation ledger
 
-**12 December 2026 · Stage 8 in progress.** [Current handoff](HANDOFF.md) contains the restart procedure, verified baseline and open work. Read this entire plan and the handoff together. The original November dates, setup observations and code-free baseline below document the planning period. Use current evidence for execution. Tiebo has authorised implementation and verified milestone pushes to `main`. Submission and third-party decisions remain separate.
+**12 December 2026 · Stage 9 in progress.** [Current handoff](HANDOFF.md) contains the restart procedure, verified baseline and open work. Read this entire plan and the handoff together. The original November dates, setup observations and code-free baseline below document the planning period. Use current evidence for execution. Tiebo has authorised implementation and verified milestone pushes to `main`. Submission and third-party decisions remain separate.
 
 [Original 2,044-line specification](https://github.com/Aqualy/Forme/blob/dcfc9d8307bbdb7394414a17f48906a66a7f971b/PLAN.md) · [Evidence and next actions](HANDOFF.md)
 
@@ -35,6 +35,7 @@ The experience combines the personal diary of Letterboxd, the associative discov
 - Fresh-session checkpoint · `fad655e` catalogue and `5de32b8` query and progress modules pushed. A clean Git archive of `5de32b8` passed npm ci, TypeScript, lint, 16 Jest tests, the catalogue build and seeded local RLS replay. The handoff, launch guide and testing instructions now describe the actual state. The development extract is separate from the final submission. Review npm audit findings for glob and minimatch during Stage 11.
 - Stage 7 search · `996c83b` covers every cursor page, ranking, synonyms and combined filters. All 335 hosted IDs enumerated once. Store complete public search snapshots after successful queries and retain the prior pages after failed refreshes.
 - Stage 7 Explore · `63a456d` adds the catalogue index with a 24-item cursor, discipline, collection and year filters in a modal, image grid and compact index stored in settings, creator pages and a separately retried live Cleveland section. Checked on Android API 37 in Expo Go: accent-free “lembree”, Dutch “stoel”, second page, Furniture from 1900, Carlo Bugatti creator page, filters retained after returning from an object, live “poster” matches, a live object with related reasons and airplane mode keeping loaded results. A second client confirmed all nine pairs complete and the De Stijl favourite for the device account. Contributors with several roles appear once in bylines and the tile heart sits beside its caption. TypeScript, lint and 22 Jest tests passed. No database changes. iPhone, Google consent and large-text Explore checks remain open.
+- Stage 8 archive · `7b55e23` stores appearance, Explore layout, haptics and the last tab with the account and confirms before clearing activity. `f2e5503` adds the log sheet with an editable date, half-star rating, observation, three qualities, encounter type, favourite and an existing or new collection, plus previous encounters with edit and delete on every object page. `d1e134a` builds Archive with Saved in three orders, a monthly Diary and collections with manual ordering and editable membership. Checked on Android API 37 in Expo Go: dark appearance and the Archive tab returned after a cold start, a 3.5-star entry was logged, edited and kept its rating after a later unrated entry, an entry was deleted from the diary, a collection was reordered, and airplane mode kept loaded content while disabling writes. A second client read the same settings, favourites, rating 7 and collection order for the device account. The destructive branch of clear activity was cancelled on the device and is covered by the earlier hosted database test. Stars are drawn by clipping a solid glyph because the Android symbol font has no filled star. iOS date picker, star rendering and VoiceOver remain unverified. TypeScript, lint and 32 Jest tests passed. No database changes.
 - Stages 0–12 tracked below. Historical observations in the specification are retained for context.
 
 ## Planning baseline (before implementation)
@@ -2030,7 +2031,7 @@ Record a complete backup demonstration before the examination.
 - [x] Meaningful implementation commits pushed.
 - [ ] Add `wimva` if repository visibility changes to private.
 - [ ] Google tester registered when required.
-- [x] Supabase settings, favourites and progress verified through independent clients. Native cross-device rehearsal remains open.
+- [x] Supabase settings, favourites, progress, diary and collections verified through independent clients. Native cross-device rehearsal remains open.
 - [x] Cross-account RLS tests passed.
 - [x] README contains installation and API instructions.
 - [ ] Application tested on a physical smartphone.
