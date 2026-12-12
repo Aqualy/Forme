@@ -16,6 +16,8 @@ Tiebo explicitly started implementation on 11 December. Work only in Forme. Chec
 
 - a519bc2 · Stage 5. Email sign-in, cold restore, sign-out and Expo Go callback construction tested. Browser consent and physical device testing pending. No new schema. Next · Browse Attention and test saved state against the seeded designs.
 
+- fad655e · Stage 6. 335 designs and 9 pairs verified in hosted Supabase. Edge Function active, public image checks passed, two-account isolation passed. Next · Connect Discover and Explore.
+
 ## Original restart context (superseded by the start instruction)
 
 # Forme restart handoff | 11 December 2026

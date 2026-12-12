@@ -1,0 +1,79 @@
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { z } from 'zod';
+import { useSession } from '@/features/auth/Session';
+import { designSchema } from '../adapters/cleveland';
+import {
+  byIds,
+  designById,
+  facets,
+  facetSchema,
+  issueSchema,
+  publishedIssues,
+  related,
+  relationSchema,
+  search,
+  resultSchema,
+  batchSize,
+  type Filters,
+  type Cursor,
+} from '../repositories/catalogue';
+import { day, usePublic, useOnline, keep, seed, queries } from './public';
+
+export const useIssues = () => usePublic(['issues'], issueSchema.array(), publishedIssues);
+export const useFacets = () => usePublic(['facets'], facetSchema.array(), facets, day);
+export const useDesign = (id: string) =>
+  usePublic(['design', id], designSchema, (s) => designById(id, s), day, !!id);
+export const useRelated = (id?: string) =>
+  usePublic(['related', id], relationSchema.array(), (s) => related(id!, s), day, !!id);
+export function useDesigns(ids: string[]) {
+  // Keep archive membership in account-scoped memory. Only public single records may be persisted.
+  const unique = [...new Set(ids)].sort(),
+    online = useOnline(),
+    { session } = useSession();
+  return useQuery({
+    queryKey: ['private', session?.user.id, 'group', unique],
+    enabled: !!session && online && unique.length > 0,
+    staleTime: day,
+    gcTime: Infinity,
+    queryFn: async ({ signal }) => {
+      const designs = await byIds(unique, signal);
+      for (const d of designs) queries.setQueryData(['design', d.id], d);
+      return designs;
+    },
+  });
+}
+const stored = z.object({
+  pages: resultSchema.array().array(),
+  pageParams: z.array(z.object({ after_id: z.string(), after_rank: z.number() }).nullish()),
+});
+export function useResults(term: string, filters: Filters, enabled = true) {
+  const online = useOnline(),
+    key = ['index', term, filters] as const;
+  const initial = !queries.getQueryData(key) && enabled ? seed(key, stored) : {};
+  const query = useInfiniteQuery({
+    queryKey: key,
+    initialPageParam: undefined as Cursor,
+    enabled: enabled && online && term.length !== 1,
+    queryFn: async ({ pageParam, signal }) => {
+      const page = await search(term, filters, pageParam, signal);
+      if (!pageParam) await keep(key, { pages: [page], pageParams: [null] });
+      return page;
+    },
+    getNextPageParam: (page) => {
+      const end = page.at(-1);
+      return page.length === batchSize && end
+        ? { after_id: end.document.id, after_rank: end.score }
+        : undefined;
+    },
+    ...(initial.initialData
+      ? {
+          initialData: {
+            pages: initial.initialData.pages,
+            pageParams: initial.initialData.pageParams.map((c) => c ?? undefined),
+          },
+          initialDataUpdatedAt: initial.initialDataUpdatedAt,
+        }
+      : {}),
+  });
+  return query;
+}

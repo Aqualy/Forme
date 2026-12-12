@@ -17,6 +17,8 @@ The experience combines the personal diary of Letterboxd, the associative discov
 
 ## Implementation ledger
 
+**12 December 2026 · Stage 7 in progress.** [Current handoff](HANDOFF.md) contains the restart procedure, verified baseline and open work. Read this entire plan and the handoff together. The original November dates, setup observations and code-free baseline below document the planning period. Use current evidence for execution. Tiebo has authorised implementation and verified milestone pushes to `main`. Submission and third-party decisions remain separate.
+
 [Original 2,044-line specification](https://github.com/Aqualy/Forme/blob/dcfc9d8307bbdb7394414a17f48906a66a7f971b/PLAN.md) · [Evidence and next actions](HANDOFF.md)
 
 - 11 Dec 2026 · dcfc9d8 preserved both documents byte-for-byte before edits. GitHub public and writable. Project-scoped MCP available. Empty database inspection found PostgreSQL 17.12, zero application tables, migrations, public policies and accounts. Email and Google enabled, email auto-confirm enabled. API 37 AVD and WHPX present.
@@ -25,9 +27,10 @@ The experience combines the personal diary of Letterboxd, the associative discov
 - Stage 1 · Expo SDK 58.1.2, Router, strict TS, Jest/RNTL, development and APK profiles. Matched react-dom to React 19.3.0 to resolve npm peer drift. API 37 Expo Go 58.0.6 displayed identity. TS, lint, render test and 20/20 Doctor checks passed.
 - Stage 2 · Three persistent tabs, theme, symbols, font licensing, state controls and launch identity. Verified default and reduced Android viewport, dark mode and 1.5 font scale. Image components follow with live data.
 - Stage 3 · Live Cleveland search, object details, pinch and button zoom, attribution, request cancellation, backoff and public SQLite cache. Android loaded 143846 and retained it through airplane mode. Museum URL returned 200 independently. Chrome first-run interrupted the emulator browser check. Eight tests passed.
-- Stage 4 · Four versioned migrations on nudveqqkxpksqtwzszos. All 16 public tables protected. Anonymous + two subjects passed rollback tests locally and on the empty hosted schema. Two real temporary Auth sessions confirmed ownership denial and second-client settings. Hosted activity tests follow seeding. Event-trigger RPC grants removed. Private ingestion denies all mobile access. Leaked-password protection remains disabled. CLI signed out, scoped MCP supplied DDL and types. Region not exposed by scoped tools.
+- Stage 4 · Four versioned migrations on nudveqqkxpksqtwzszos. All 16 public tables protected. Anonymous + two subjects passed rollback tests locally and on the empty hosted schema. Two real temporary Auth sessions confirmed ownership denial and second-client settings. Hosted activity checks passed after seeding in Stage 6. Event-trigger RPC grants removed. Private ingestion denies all mobile access. Leaked-password protection remains disabled. CLI signed out, scoped MCP supplied DDL and types. Region not exposed by scoped tools.
 - Stage 5 · Email auth, recovery, confirmation links, implicit browser flow, protected routes, AES-GCM SQLite storage backed by SecureStore. Email login, cold restoration and logout observed on Android. Expo Go returned the standalone scheme initially, so the app falls back to the runtime Expo host. Verified exp://127.0.0.1:8081/--/auth and /--/recovery via Android reverse forwarding, and independently verified Google authorization 302 with the Supabase callback. Chrome first-run prevented consent and cancellation verification. Allowlist on the actual iPhone network, email delivery and tester status unconfirmed.
 - Stage 6 · 335 published designs across ten disciplines, 84 graphic / type / poster / editorial and 107 furniture / product. Three complete issues, 18 distinct designs and 22 cross-disciplinary links. Reviewed imagery, checked all published image URLs twice, retained 141 potential duplicates for edition-level review with no automatic merges. Cleveland supplies a web derivative in place of a separate thumbnail. Verified the authenticated ID-only Edge Function for accepted, repeated, malformed and excluded records. Hosted two-account checks passed after import. Rights, coverage and replay instructions live in catalogue/. Academic approval remains separate.
+- Stage 7 started · Typed public and account-scoped repositories, query hooks, a server-confirmed favourite control and zero-based progress helpers are ready for integration. Archive membership stays in memory. The UI still shows first-use Discover and Archive screens, live-only Explore and live object details. Next implement Attention and issue navigation. Stages 8–12 remain open.
 - Stages 0–12 tracked below. Historical observations in the specification are retained for context.
 
 ## Planning baseline (before implementation)
@@ -2020,11 +2023,11 @@ Record a complete backup demonstration before the examination.
 - [ ] Teacher API approval confirmed.
 - [x] Complete planning documentation committed.
 - [x] Actual moodboard and wireframes exported.
-- [ ] Meaningful implementation commits pushed.
+- [x] Meaningful implementation commits pushed.
 - [ ] Add `wimva` if repository visibility changes to private.
 - [ ] Google tester registered when required.
-- [ ] Supabase settings, favourites and progress verified.
-- [ ] Cross-account RLS tests passed.
+- [x] Supabase settings, favourites and progress verified through independent clients. Native cross-device rehearsal remains open.
+- [x] Cross-account RLS tests passed.
 - [ ] README contains installation and API instructions.
 - [ ] Application tested on a physical smartphone.
 - [ ] Full codebase ZIP produced without `node_modules`, secrets or build artefacts.
