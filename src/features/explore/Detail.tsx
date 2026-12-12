@@ -1,4 +1,5 @@
 import { View } from 'react-native';
+import { router } from 'expo-router';
 import { useOnline } from '@/data/queries/public';
 import { useObject, documentInMemory } from '@/data/queries/object';
 import { useIssues, useRelated } from '@/data/queries/catalogue';
@@ -58,9 +59,19 @@ export function Detail({ id }: { id: string }) {
               </T>
             ) : null}
             {d.creators.map((p) => (
-              <T key={p.id + p.role}>
-                {p.name} · {p.role}
-              </T>
+              <Hit
+                key={p.id + p.role}
+                label={'More by ' + p.name + ' · ' + p.role}
+                style={l.between}
+                onPress={() =>
+                  router.push({ pathname: '/creator/[id]', params: { id: p.id, name: p.name } })
+                }
+              >
+                <T style={l.fill}>
+                  {p.name} · {p.role}
+                </T>
+                <Icon name="next" />
+              </Hit>
             ))}
             {d.dateLabel ? <T>{d.dateLabel}</T> : null}
           </View>

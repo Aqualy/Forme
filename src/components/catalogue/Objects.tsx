@@ -1,4 +1,4 @@
-import { Linking, View, Alert } from 'react-native';
+import { Linking, View, Alert, Pressable } from 'react-native';
 import { router } from 'expo-router';
 import { type Design, sources } from '@/data/adapters/cleveland';
 import { Hit, T, Line, Button, Icon } from '@/components/ui';
@@ -6,7 +6,7 @@ import { layout as l, usePalette } from '@/theme';
 import { ObjectImage } from './Image';
 import type { ReactNode } from 'react';
 export const byline = (d: Design) =>
-  [d.creators.map((p) => p.name).join(', '), d.dateLabel].filter(Boolean).join(' · ');
+  [[...new Set(d.creators.map((p) => p.name))].join(', '), d.dateLabel].filter(Boolean).join(' · ');
 export function openObject(d: Design, live = false) {
   router.push({
     pathname: '/object/[id]',
@@ -49,17 +49,22 @@ export function ObjectIndexRow({ design, live, action, onOpen }: Props) {
   );
 }
 export function ObjectTile({ design, live, action, onOpen }: Props) {
+  const open = onOpen ?? (() => openObject(design, live));
   return (
-    <View style={{ width: '48%', gap: 4 }}>
+    <View style={{ width: '48%', gap: 8 }}>
       <Hit
         label={[design.title, byline(design)].join(', ')}
-        onPress={onOpen ?? (() => openObject(design, live))}
-        style={{ alignItems: 'stretch', gap: 8 }}
+        onPress={open}
+        style={{ alignItems: 'stretch' }}
       >
         <ObjectImage design={design} />
-        <ObjectCaption design={design} small />
       </Hit>
-      {action}
+      <View style={[l.row, { alignItems: 'flex-start', gap: 4 }]}>
+        <Pressable accessible={false} onPress={open} style={l.fill}>
+          <ObjectCaption design={design} small />
+        </Pressable>
+        {action}
+      </View>
     </View>
   );
 }
