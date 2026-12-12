@@ -17,7 +17,8 @@ export function IssueProgress({ position, completed }: { position: number; compl
             style={{
               width: 16,
               height: n === position ? 5 : 2,
-              backgroundColor: n === position ? c.signal : completed.includes(n) ? c.ink : c.rule,
+              backgroundColor: n === position || completed.includes(n) ? c.ink : c.secondary,
+              opacity: n === position || completed.includes(n) ? 1 : 0.4,
             }}
           />
         ))}

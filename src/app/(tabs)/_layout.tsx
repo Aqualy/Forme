@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router/js-tabs';
-import { useWindowDimensions } from 'react-native';
+import { StyleSheet, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { type, usePalette } from '@/theme';
 import { Icon } from '@/components/ui';
@@ -26,6 +26,7 @@ export default function Navigation() {
           paddingTop: 6,
           backgroundColor: c.paper,
           borderTopColor: c.rule,
+          borderTopWidth: StyleSheet.hairlineWidth,
           elevation: 0,
         },
         tabBarLabelStyle: type.nav,

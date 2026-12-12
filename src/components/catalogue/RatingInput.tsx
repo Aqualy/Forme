@@ -16,11 +16,11 @@ function Star({ rating, star, size }: { rating: number | null; star: number; siz
   } as const;
   return (
     <View>
-      <Text allowFontScaling={false} style={[glyph, { color: rating ? c.signal : c.secondary }]}>
+      <Text allowFontScaling={false} style={[glyph, { color: rating ? c.accent : c.secondary }]}>
         ☆
       </Text>
       <View style={{ position: 'absolute', overflow: 'hidden', width: size * 1.1 * filled }}>
-        <Text allowFontScaling={false} style={[glyph, { color: c.signal }]}>
+        <Text allowFontScaling={false} style={[glyph, { color: c.accent }]}>
           ★
         </Text>
       </View>

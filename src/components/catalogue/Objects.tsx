@@ -14,16 +14,29 @@ export function openObject(d: Design, live = false) {
   });
 }
 export function ObjectCaption({ design, small = false }: { design: Design; small?: boolean }) {
+  const meta = byline(design) ? (
+    <T kind="meta" tone="secondary" numberOfLines={2}>
+      {byline(design)}
+    </T>
+  ) : null;
+  // The index row reads like a programme listing: typewriter facts above, a centred serif title.
+  if (!small)
+    return (
+      <View style={{ flex: 1, alignSelf: 'stretch', gap: 4 }}>
+        {meta}
+        <View style={{ flex: 1, justifyContent: 'center' }}>
+          <T kind="entry" numberOfLines={3} style={{ textAlign: 'center' }}>
+            {design.title}
+          </T>
+        </View>
+      </View>
+    );
   return (
     <View style={{ gap: 3, flexShrink: 1 }}>
-      <T kind={small ? 'nav' : 'label'} numberOfLines={3}>
+      <T kind="entry" numberOfLines={3}>
         {design.title}
       </T>
-      {byline(design) ? (
-        <T kind="meta" tone="secondary" numberOfLines={2}>
-          {byline(design)}
-        </T>
-      ) : null}
+      {meta}
     </View>
   );
 }
@@ -34,11 +47,11 @@ export function ObjectIndexRow({ design, live, action, onOpen }: Props) {
       <View style={l.row}>
         <Hit
           label={[design.title, byline(design)].join(', ')}
-          style={[l.row, l.fill, { justifyContent: 'flex-start' }]}
+          style={[l.row, l.fill, { justifyContent: 'flex-start', alignItems: 'stretch' }]}
           onPress={onOpen ?? (() => openObject(design, live))}
         >
-          <View style={{ width: 76 }}>
-            <ObjectImage design={design} height={84} />
+          <View style={{ width: '42%' }}>
+            <ObjectImage design={design} height={104} />
           </View>
           <ObjectCaption design={design} />
         </Hit>

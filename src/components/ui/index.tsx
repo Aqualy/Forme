@@ -123,8 +123,8 @@ export function Button({
   accessibilityLabel?: string;
 }) {
   const c = usePalette(),
-    solid = mode === 'solid',
-    color = solid ? c.paper : mode === 'danger' || props.selected ? c.accent : c.ink;
+    solid = mode === 'solid' || (!!props.selected && mode !== 'text'),
+    color = solid ? c.onSignal : mode === 'danger' || props.selected ? c.accent : c.ink;
   return (
     <Hit
       {...props}
@@ -133,10 +133,11 @@ export function Button({
       style={[
         s.button,
         {
-          backgroundColor: solid ? c.ink : 'transparent',
-          borderColor: props.selected ? c.accent : c.rule,
-          borderWidth: mode === 'line' ? 1 : 0,
-          paddingHorizontal: mode === 'text' ? 0 : 12,
+          backgroundColor: solid ? c.signal : 'transparent',
+          borderColor: c.dark && solid ? c.signal : c.ink,
+          borderWidth: mode === 'line' || solid ? StyleSheet.hairlineWidth * 2 : 0,
+          borderRadius: 999,
+          paddingHorizontal: mode === 'text' ? 0 : 20,
         },
         style,
       ]}
@@ -156,7 +157,7 @@ export function Line() {
 }
 export function Kicker({ children }: PropsWithChildren) {
   return (
-    <T kind="index" tone="accent" style={{ textTransform: 'uppercase' }}>
+    <T kind="index" tone="secondary">
       {children}
     </T>
   );
@@ -170,17 +171,23 @@ export function Header({
   right?: ReactNode;
   back?: boolean;
 }) {
+  const c = usePalette();
   return (
     <View style={l.between}>
       {back ? (
         <Hit
           label="Back"
+          style={[l.oval, { borderColor: c.ink }]}
           onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
         >
           <Icon name="back" />
         </Hit>
       ) : null}
-      <T accessibilityRole="header" kind={back ? 'label' : 'title'} style={l.fill}>
+      <T
+        accessibilityRole="header"
+        kind={back ? 'label' : 'title'}
+        style={[l.fill, back ? null : { textTransform: 'uppercase' }]}
+      >
         {title}
       </T>
       {right}
@@ -230,7 +237,7 @@ export function Field({ label, style, ...props }: TextInputProps & { label: stri
     [focused, set] = useState(false);
   return (
     <View style={l.group}>
-      <T kind="nav">{label}</T>
+      <T kind="meta">{label}</T>
       <TextInput
         {...props}
         accessibilityLabel={label}
@@ -240,7 +247,8 @@ export function Field({ label, style, ...props }: TextInputProps & { label: stri
           type.body,
           s.input,
           {
-            borderColor: focused ? c.accent : c.secondary,
+            borderColor: c.ink,
+            borderWidth: focused ? 2 : StyleSheet.hairlineWidth * 2,
             color: c.ink,
             minHeight: props.multiline ? 108 : 48,
           },
@@ -253,10 +261,15 @@ export function Field({ label, style, ...props }: TextInputProps & { label: stri
   );
 }
 export function EmptyState({ title, children }: PropsWithChildren<{ title: string }>) {
+  const c = usePalette();
   return (
-    <View style={s.empty}>
-      <T kind="object">{title}</T>
-      <T tone="secondary">{children}</T>
+    <View style={[l.box, s.empty, { borderColor: c.ink }]}>
+      <T kind="object" style={s.centred}>
+        {title}
+      </T>
+      <T kind="entry" style={s.centred}>
+        {children}
+      </T>
     </View>
   );
 }
@@ -298,6 +311,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   button: { flexDirection: 'row', gap: 8, paddingVertical: 10 },
-  input: { padding: 10, borderWidth: 1, textAlignVertical: 'top' },
-  empty: { paddingVertical: 28, gap: 12 },
+  input: { padding: 12, textAlignVertical: 'top' },
+  empty: { paddingVertical: 28, marginVertical: 12 },
+  centred: { textAlign: 'center' },
 });

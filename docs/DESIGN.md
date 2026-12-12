@@ -31,42 +31,39 @@ Use the symbol independently for the application icon, loading identity and spla
 
 ## Colour system
 
+Restyled on 12 December 2026 after two references Tiebo supplied: a small-press site with light grotesque headings, hairline boxes and a yellow pill button, and a museum programme listing with typewriter metadata and centred serif titles.
+
 | Token | Colour | Application |
 |---|---|---|
-| Paper | `#F7F5EE` | Main background |
-| Ink | `#171714` | Primary text and controls |
-| Secondary ink | `#575650` | Supporting information |
-| Signal | `#FF502B` | Favourite marks, selected areas, identity |
-| Signal text | `#B42A10` | Accessible accent text |
-| Rule | `#D6D3CA` | Decorative dividers |
-| White | `#FFFFFF` | Image presentation where appropriate |
+| Paper | `#FFFFFF` | Main background |
+| Ink | `#111111` | Text, rules, outlines and controls |
+| Secondary ink | `#5C5C5C` | Supporting information |
+| Signal | `#F3F04F` | Primary buttons, selected pills, saved marks |
+| Field | `#F0F0F0` | Unselected pills and image placeholders |
 
 Calculated contrast ratios:
 
-- Ink on paper — 16.47:1.
-- Secondary ink on paper — 6.75:1.
-- Signal text on paper — 5.87:1.
-- Ink on signal — 5.50:1.
+- Ink on paper — 18.9:1.
+- Secondary ink on paper — 6.7:1.
+- Ink on signal — 15.6:1.
 
-The bright orange has insufficient contrast for normal text on paper. Use the darker signal colour for text.
-
-Dark mode uses ink as the background, paper for primary typography and the bright signal colour for emphasis. Preserve original image colours.
+Yellow never carries text on white. In light appearance emphasis is ink, and a selected or saved state is a yellow fill behind ink. Dark mode uses ink as the background, white typography and yellow for emphasis. Preserve original image colours.
 
 ## Typography
 
 | Role | Typeface | Size / line height |
 |---|---|---|
-| Issue title | Source Serif 4 Regular | 44 / 46 |
-| Editorial question | Source Serif 4 Italic | 30 / 35 |
-| Screen title | Space Grotesk Medium | 32 / 36 |
-| Object title | Space Grotesk Medium | 26 / 30 |
-| Body | Space Grotesk Regular | 17 / 25 |
+| Issue title | Space Grotesk Light | 40 / 44 |
+| Editorial question | Source Serif 4 Regular | 24 / 31 |
+| Screen title | Space Grotesk Bold, capitals | 24 / 30 |
+| Object title | Space Grotesk Light | 30 / 34 |
+| Body and buttons | Space Grotesk Regular | 17 / 25 |
 | Observation | Source Serif 4 Regular | 19 / 28 |
-| Navigation | Space Grotesk Medium | 14 / 18 |
-| Metadata | Space Grotesk Regular | 14 / 20 |
-| Index numbers | Space Grotesk Medium | 13 / 16 |
+| List title | Source Serif 4 Regular | 17 / 22 |
+| Navigation and pills | Space Grotesk Regular | 14 / 18 |
+| Metadata and index numbers | System typewriter face | 13 / 18 |
 
-Bundle font files locally through the verified Expo Google Fonts packages. Include their licence files.
+Bundle font files locally through the verified Expo Google Fonts packages. Include their licence files. Metadata uses the system typewriter face, Courier New on iOS and the monospace family on Android.
 
 Support system text scaling throughout. Use system fallback fonts for unsupported scripts.
 
@@ -79,11 +76,13 @@ Support system text scaling throughout. Use system fallback fonts for unsupporte
 - Four-point spacing increments.
 - Forty-eight-point interactive targets.
 - Square image edges.
-- Thin rules and deliberate whitespace.
+- Thin ink rules and deliberate whitespace.
 - Generous, asymmetric editorial compositions.
 - Stable image frames that preserve original aspect ratios.
 
-Avoid decorative gradients, excessive shadows, generic floating cards, arbitrary pill-shaped containers and translucent controls placed over important artwork.
+Buttons, filters and section tabs are pills with a thin ink outline or a grey fill. Header controls sit in outlined ovals. Index rows place the image on the left, typewriter facts above and a centred serif title.
+
+Avoid decorative gradients, excessive shadows, generic floating cards and translucent controls placed over important artwork.
 
 ## Wireframes
 

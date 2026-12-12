@@ -1,5 +1,5 @@
 import { useIsMutating, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Alert } from 'react-native';
+import { Alert, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { useSession } from '@/features/auth/Session';
 import { usePersonal, userKey } from '@/data/queries/personal';
@@ -54,7 +54,18 @@ export function FavouriteButton({ design, full = false }: { design: Design; full
     />
   ) : (
     <Hit {...props} selected={on} label={(on ? 'Remove from saved · ' : 'Save · ') + design.title}>
-      <Icon name={on ? 'saved' : 'save'} color={on ? c.signal : c.ink} size={24} />
+      <View
+        style={{
+          width: 40,
+          height: 40,
+          borderRadius: 20,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: on ? c.signal : 'transparent',
+        }}
+      >
+        <Icon name={on ? 'saved' : 'save'} color={on ? c.onSignal : c.ink} size={22} />
+      </View>
     </Hit>
   );
 }

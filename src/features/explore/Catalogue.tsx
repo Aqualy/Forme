@@ -113,6 +113,7 @@ export function Catalogue({ maker, name }: { maker?: string; name?: string }) {
                     label={grid ? 'Show compact index' : 'Show image grid'}
                     busy={update.isPending}
                     disabled={!online || state.data === undefined}
+                    style={[l.oval, { borderColor: c.ink }]}
                     onPress={() => update.mutate({ grid: !grid })}
                   >
                     <Icon name={grid ? 'list' : 'grid'} />
@@ -143,7 +144,10 @@ export function Catalogue({ maker, name }: { maker?: string; name?: string }) {
                 />
                 <View style={l.between}>
                   <Hit
-                    style={l.fill}
+                    style={[
+                      l.oval,
+                      { backgroundColor: c.field, borderWidth: 0, paddingHorizontal: 16 },
+                    ]}
                     label="Filters"
                     onPress={() => {
                       Keyboard.dismiss();
@@ -151,8 +155,8 @@ export function Catalogue({ maker, name }: { maker?: string; name?: string }) {
                     }}
                   >
                     <View style={l.row}>
-                      <Icon name="filter" />
-                      <T kind="label" style={l.fill}>
+                      <Icon name="filter" size={18} />
+                      <T kind="nav" style={{ flexShrink: 1 }}>
                         {active || 'All disciplines'}
                       </T>
                     </View>
@@ -169,12 +173,12 @@ export function Catalogue({ maker, name }: { maker?: string; name?: string }) {
                   ) : null}
                 </View>
                 {!term && !active ? (
-                  <View style={l.wrap}>
+                  <View style={[l.wrap, { gap: 8 }]}>
                     {['Posters', 'Furniture', 'Textiles'].map((category) => (
                       <Button
                         key={category}
                         compact
-                        mode="text"
+                        mode="line"
                         label={category}
                         onPress={() => apply({ category })}
                       />

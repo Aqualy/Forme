@@ -106,24 +106,32 @@ export function Archive() {
             <Header
               title="Archive"
               right={
-                <Hit label="Settings" onPress={() => router.push('/settings')}>
+                <Hit
+                  label="Settings"
+                  style={[l.oval, { borderColor: c.ink }]}
+                  onPress={() => router.push('/settings')}
+                >
                   <Icon name="settings" />
                 </Hit>
               }
             />
-            <View style={[l.row, { gap: 24 }]} accessibilityRole="tablist">
+            <View style={[l.row, { gap: 8, flexWrap: 'wrap' }]} accessibilityRole="tablist">
               {(Object.keys(views) as Section[]).map((key) => (
                 <Hit
                   key={key}
                   label={views[key]}
                   selected={view === key}
                   onPress={() => show(key)}
-                  style={{
-                    borderBottomWidth: 3,
-                    borderColor: view === key ? c.signal : 'transparent',
-                  }}
+                  style={[
+                    l.oval,
+                    {
+                      paddingHorizontal: 16,
+                      borderColor: view === key ? (c.dark ? c.signal : c.ink) : 'transparent',
+                      backgroundColor: view === key ? c.signal : c.field,
+                    },
+                  ]}
                 >
-                  <T kind="label" tone={view === key ? 'ink' : 'secondary'}>
+                  <T kind="nav" style={{ color: view === key ? c.onSignal : c.ink }}>
                     {views[key]}
                   </T>
                 </Hit>

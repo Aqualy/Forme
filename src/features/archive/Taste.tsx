@@ -49,7 +49,7 @@ export function Taste() {
             {Array.from({ length: tasteThreshold }, (_, i) => (
               <View
                 key={i}
-                style={{ flex: 1, height: 5, backgroundColor: i < logged ? c.signal : c.rule }}
+                style={{ flex: 1, height: 5, backgroundColor: i < logged ? c.accent : c.field }}
               />
             ))}
           </View>
@@ -81,11 +81,11 @@ export function Taste() {
                 </T>
                 <T kind="index">{item.total}</T>
               </View>
-              <View style={{ height: 4, backgroundColor: c.rule }}>
+              <View style={{ height: 4, backgroundColor: c.field }}>
                 <View
                   style={{
                     height: 4,
-                    backgroundColor: c.signal,
+                    backgroundColor: c.accent,
                     width: (Math.round((item.total / section.max) * 100) + '%') as `${number}%`,
                   }}
                 />
