@@ -1,5 +1,6 @@
 import { PGlite } from '@electric-sql/pglite';
 import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
+import { verifyDiscovery } from '../tests/discovery.mjs';
 import { unaccent } from '@electric-sql/pglite/contrib/unaccent';
 import { readFileSync, readdirSync } from 'node:fs';
 const db = new PGlite({ extensions: { unaccent, pg_trgm } });
@@ -31,6 +32,7 @@ grant usage on schema auth,extensions to authenticated,anon,service_role;`);
       await db.exec(sql);
     }
     await db.exec('set role anon');
+    await verifyDiscovery(db);
     const check = async (q, n) => {
       const count = (await db.query(q)).rows.length;
       if (count !== n) throw Error(q + ' returned ' + count);
