@@ -3,6 +3,7 @@ import { useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { type, usePalette } from '@/theme';
 import { Icon } from '@/components/ui';
+import { useLastTab } from '@/features/archive/lastTab';
 const tabs = [
   ['index', 'Discover', 'discover'],
   ['explore', 'Explore', 'explore'],
@@ -12,6 +13,7 @@ export default function Navigation() {
   const c = usePalette(),
     { fontScale } = useWindowDimensions(),
     insets = useSafeAreaInsets();
+  useLastTab();
   return (
     <Tabs
       backBehavior="history"

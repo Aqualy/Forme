@@ -8,6 +8,8 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { ThemeProvider, usePalette, useTypefaces, layout } from '@/theme';
 import Launch from '@/components/Launch';
 import { SessionProvider, useSession } from '@/features/auth/Session';
+import { usePersonal } from '@/data/queries/personal';
+import type { PropsWithChildren } from 'react';
 function Routes() {
   const { session, ready, reset } = useSession();
   const signed = !!session && !reset;
@@ -40,16 +42,24 @@ function Routes() {
     </>
   );
 }
+function Themed({ children }: PropsWithChildren) {
+  const theme = usePersonal('settings').data?.theme;
+  return (
+    <ThemeProvider choice={theme === 'light' || theme === 'dark' ? theme : 'system'}>
+      {children}
+    </ThemeProvider>
+  );
+}
 export default function Root() {
   return (
     <GestureHandlerRootView style={layout.fill}>
-      <ThemeProvider choice="system">
-        <QueryClientProvider client={queries}>
-          <SessionProvider>
+      <QueryClientProvider client={queries}>
+        <SessionProvider>
+          <Themed>
             <Routes />
-          </SessionProvider>
-        </QueryClientProvider>
-      </ThemeProvider>
+          </Themed>
+        </SessionProvider>
+      </QueryClientProvider>
     </GestureHandlerRootView>
   );
 }
