@@ -13,6 +13,7 @@ import {
   Page,
   T,
 } from '@/components/ui';
+import { Fetch } from '@/components/ui/Fetch';
 import { RatingInput } from '@/components/catalogue/RatingInput';
 import { byline } from '@/components/catalogue/Objects';
 import type { Design } from '@/data/adapters/cleveland';
@@ -32,19 +33,29 @@ import {
   toggleQuality,
 } from './diary';
 
-export function EncounterEditor({
-  design,
-  entry,
-  close,
-}: {
-  design: Design;
-  entry?: Entry;
-  close: () => void;
-}) {
+type Props = { design: Design; entry?: Entry; close: () => void };
+// Saving also writes the favourite state, so the editor waits until that state is known.
+export function EncounterEditor(props: Props) {
+  const saved = usePersonal('saved');
+  if (saved.data)
+    return (
+      <Editor {...props} favourite={saved.data.some((s) => s.design_id === props.design.id)} />
+    );
+  return (
+    <Modal presentationStyle="pageSheet" animationType="slide" onRequestClose={props.close}>
+      <Page>
+        <Header
+          title={props.entry ? 'Edit entry' : 'Log'}
+          right={<Button mode="text" label="Cancel" onPress={props.close} />}
+        />
+        <Fetch state={saved} />
+      </Page>
+    </Modal>
+  );
+}
+function Editor({ design, entry, close, favourite }: Props & { favourite: boolean }) {
   const online = useOnline(),
-    saved = usePersonal('saved'),
     lists = usePersonal('lists');
-  const favourite = !!saved.data?.some((s) => s.design_id === design.id);
   const [initial] = useState(() => draftOf(favourite, entry)),
     [draft, set] = useState<EncounterDraft>(initial);
   const change = (patch: Partial<EncounterDraft>) => set((d) => ({ ...d, ...patch }));
