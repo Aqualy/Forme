@@ -4,7 +4,7 @@
 
 Use the [README launch steps](../README.md) and [handoff](../HANDOFF.md) first. The existing project is already populated. Four migrations and the authenticated Cleveland import function are deployed. Do not apply a second baseline to this project. The project-scoped MCP connection worked even though the Supabase CLI was signed out.
 
-SDK 58 Expo Go on the Android emulator required a runtime host fallback in `src/features/auth/actions.ts`. After signing in by email, development Settings shows both return URIs without credentials. Verify the app’s actual auth and recovery routes against the Supabase allowlist. For a build use `forme://auth` and `forme://recovery`. Follow the Google section separately. Email login, cold restoration and logout passed on the emulator. Browser consent, the iPhone, delivery of recovery mail, SMTP and the tester list still need verification.
+SDK 58 Expo Go on the Android emulator required a runtime host fallback in `src/features/auth/actions.ts`. After signing in by email, development Settings shows both return URIs without credentials. Verify the app’s actual auth and recovery routes against the Supabase allowlist. For a build use `forme://auth` and `forme://recovery`. Follow the Google section separately. Email login, cold restoration and logout passed on the emulator. Tiebo confirmed Google login in Expo Go on iPhone. On that platform `browserReturn` uses `exp://127.0.0.1:<Metro port>/--/auth` for the Google browser session. Email confirmation and recovery use the reachable runtime host. Verify those links separately, along with SMTP and the tester list.
 
 ## Authentication architecture
 
@@ -158,7 +158,7 @@ An Expo Go demonstration needs no Apple Developer membership. Test campus connec
 | Teacher | Confirm project and API approval |
 | Digitap | Verify deadline and submission details |
 | Supabase | Confirm project access and current provider configuration |
-| Google Cloud | Setup reported complete. Verify login in Forme |
+| Google Cloud | Google sign-in confirmed on iPhone in Expo Go |
 | Google testers | Register the teacher when using Testing mode |
 | Expo | Authenticate the build account if necessary |
 | Apple | Provide membership and device registration if required |
