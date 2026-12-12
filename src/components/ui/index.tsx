@@ -1,4 +1,4 @@
-import { useState, type PropsWithChildren, type ReactNode } from 'react';
+import { useState, type PropsWithChildren, type Ref, type ComponentRef, type ReactNode } from 'react';
 import {
   AccessibilityInfo,
   ActivityIndicator,
@@ -175,11 +175,13 @@ export function Header({
 export function Page({
   children,
   refresh,
+  scrollRef,
   refreshing = false,
   tab = false,
   style,
 }: PropsWithChildren<{
   refresh?: () => void;
+  scrollRef?: Ref<ComponentRef<typeof ScrollView>>;
   refreshing?: boolean;
   tab?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -192,6 +194,7 @@ export function Page({
     >
       <KeyboardAvoidingView style={l.fill} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView
+          ref={scrollRef}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
           contentContainerStyle={[l.page, l.stack, { flexGrow: 1 }, style]}
