@@ -59,6 +59,7 @@ const icons = {
   minus: { ios: 'minus', android: 'remove' },
   expand: { ios: 'arrow.up.left.and.arrow.down.right', android: 'open_in_full' },
   edit: { ios: 'pencil', android: 'edit' },
+  sort: { ios: 'arrow.up.arrow.down', android: 'swap_vert' },
   calendar: { ios: 'calendar', android: 'calendar_today' },
 } as const;
 export type Glyph = keyof typeof icons;
