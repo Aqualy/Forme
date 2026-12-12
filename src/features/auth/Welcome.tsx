@@ -1,7 +1,6 @@
 import { useState, useCallback } from 'react';
 import { View, useWindowDimensions, BackHandler } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import { Image } from 'expo-image';
 import {
   Page,
   T,
@@ -19,6 +18,7 @@ import { layout as l } from '@/theme';
 import { useOnline } from '@/data/queries/public';
 import { configured } from '@/lib/supabase';
 import { useSession } from './Session';
+import { Showcase } from './Showcase';
 import { emailAction, google, signOut, type FormMode } from './actions';
 import { explain, describe } from './callback';
 const labels = {
@@ -104,20 +104,7 @@ export default function Welcome() {
         </View>
         <Line />
       </View>
-      {!mode ? (
-        <View style={l.group}>
-          <Image
-            source={require('../../../assets/fruit-store.jpg')}
-            accessible
-            accessibilityLabel="Fruit Store, colourful WPA poster"
-            style={{ width: '100%', height: Math.max(175, height * 0.36) }}
-            contentFit="contain"
-          />
-          <T kind="meta" tone="secondary">
-            Fruit Store · NYC Federal Art Project · Public domain
-          </T>
-        </View>
-      ) : null}
+      {!mode ? <Showcase height={Math.max(175, height * 0.36)} /> : null}
       <View style={l.stack}>
         {!mode ? (
           <T kind="question">A place to discover design and remember what caught your eye.</T>

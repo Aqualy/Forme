@@ -9,6 +9,7 @@ import {
   facetSchema,
   issueSchema,
   publishedIssues,
+  publishedIds,
   related,
   relationSchema,
   search,
@@ -20,6 +21,7 @@ import {
 import { day, usePublic, useOnline, seed, queries, keep } from './public';
 
 export const useIssues = () => usePublic(['issues'], issueSchema.array(), publishedIssues);
+export const usePublished = () => usePublic(['published'], z.uuid().array(), publishedIds, day);
 export const useFacets = () => usePublic(['facets'], facetSchema.array(), facets, day);
 export const useDesign = (id: string) =>
   usePublic(['design', id], designSchema, (s) => designById(id, s), day, !!id);

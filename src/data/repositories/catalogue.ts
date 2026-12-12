@@ -66,6 +66,15 @@ export async function publishedIssues(signal: AbortSignal) {
       .filter((i) => i.pairs.every((p) => p.first && p.second)),
   );
 }
+export async function publishedIds(signal: AbortSignal) {
+  const { data, error } = await supabase
+    .from('designs')
+    .select('id')
+    .eq('published', true)
+    .abortSignal(signal);
+  if (error) throw error;
+  return data.map((d) => d.id);
+}
 export async function byIds(ids: string[], signal?: AbortSignal): Promise<Design[]> {
   const unique = [...new Set(ids)],
     out: Design[] = [];
