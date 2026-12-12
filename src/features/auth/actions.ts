@@ -3,6 +3,7 @@ import { isRunningInExpoGo } from 'expo';
 import { makeRedirectUri } from 'expo-auth-session';
 import * as WebBrowser from 'expo-web-browser';
 import * as SecureStore from 'expo-secure-store';
+import { Platform } from 'react-native';
 import { supabase } from '@/lib/supabase';
 import { callback } from './callback';
 WebBrowser.maybeCompleteAuthSession();
@@ -18,14 +19,22 @@ export const redirects = {
   auth: redirect('auth'),
   recovery: redirect('recovery'),
 };
+// Expo Go on iOS returns any exp:// address to the browser session by scheme, and Supabase accepts
+// the loopback return on every network. Email links still need the reachable host above.
+const browserReturn =
+  Platform.OS === 'ios' && isRunningInExpoGo()
+    ? 'exp://127.0.0.1:' +
+      (/:(\d+)$/.exec(Constants.expoConfig?.hostUri ?? '')?.[1] ?? '8081') +
+      '/--/auth'
+    : redirects.auth;
 const pending = 'forme.pending',
   recovery = 'forme.recovery';
 let running = false,
   receiving = false,
   handled = '';
 export const isRecovering = async () => !!(await SecureStore.getItemAsync(recovery));
-export async function receive(url: string) {
-  const tokens = callback(url, redirects);
+export async function receive(url: string, auth = redirects.auth) {
+  const tokens = callback(url, { ...redirects, auth });
   if (!tokens || receiving || tokens.session.access_token === handled) return;
   receiving = true;
   try {
@@ -55,18 +64,20 @@ export async function google() {
   if (running) return;
   running = true;
   try {
+    // Development aid. This exact address must be in the Supabase redirect allow list.
+    if (__DEV__) console.info('Auth return · ' + browserReturn);
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
         skipBrowserRedirect: true,
-        redirectTo: redirects.auth,
+        redirectTo: browserReturn,
         queryParams: { prompt: 'select_account' },
       },
     });
     if (error) throw error;
     await SecureStore.setItemAsync(pending, String(Date.now()));
-    const result = await WebBrowser.openAuthSessionAsync(data.url, redirects.auth);
-    if (result.type === 'success') await receive(result.url);
+    const result = await WebBrowser.openAuthSessionAsync(data.url, browserReturn);
+    if (result.type === 'success') await receive(result.url, browserReturn);
   } finally {
     running = false;
     await SecureStore.deleteItemAsync(pending);
