@@ -5,8 +5,8 @@ import { Hit, T, Line, Button, Icon } from '@/components/ui';
 import { layout as l, usePalette } from '@/theme';
 import { ObjectImage } from './Image';
 import type { ReactNode } from 'react';
-export const byline = (d: Design) =>
-  [[...new Set(d.creators.map((p) => p.name))].join(', '), d.dateLabel].filter(Boolean).join(' · ');
+import { byline } from './byline';
+export { byline };
 export function openObject(d: Design, live = false) {
   router.push({
     pathname: '/object/[id]',

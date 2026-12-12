@@ -55,18 +55,16 @@ export async function publishedIssues(signal: AbortSignal) {
     signal,
   );
   const index = new Map(designs.map((d) => [d.id, d]));
-  return issueSchema
-    .array()
-    .parse(
-      rows
-        .map((i) => ({
-          ...i,
-          pairs: i.issue_pairs
-            .sort((a, b) => a.position - b.position)
-            .map((p) => ({ ...p, first: index.get(p.first_id), second: index.get(p.second_id) })),
-        }))
-        .filter((i) => i.pairs.every((p) => p.first && p.second)),
-    );
+  return issueSchema.array().parse(
+    rows
+      .map((i) => ({
+        ...i,
+        pairs: i.issue_pairs
+          .sort((a, b) => a.position - b.position)
+          .map((p) => ({ ...p, first: index.get(p.first_id), second: index.get(p.second_id) })),
+      }))
+      .filter((i) => i.pairs.every((p) => p.first && p.second)),
+  );
 }
 export async function byIds(ids: string[], signal?: AbortSignal): Promise<Design[]> {
   const unique = [...new Set(ids)],

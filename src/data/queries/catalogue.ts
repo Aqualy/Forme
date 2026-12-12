@@ -1,4 +1,4 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQueries, useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
 import { useSession } from '@/features/auth/Session';
 import { designSchema } from '../adapters/cleveland';
@@ -17,7 +17,7 @@ import {
   type Filters,
   type Cursor,
 } from '../repositories/catalogue';
-import { day, usePublic, useOnline, seed, queries } from './public';
+import { day, usePublic, useOnline, seed, queries, keep } from './public';
 
 export const useIssues = () => usePublic(['issues'], issueSchema.array(), publishedIssues);
 export const useFacets = () => usePublic(['facets'], facetSchema.array(), facets, day);
@@ -25,6 +25,19 @@ export const useDesign = (id: string) =>
   usePublic(['design', id], designSchema, (s) => designById(id, s), day, !!id);
 export const useRelated = (id?: string) =>
   usePublic(['related', id], relationSchema.array(), (s) => related(id!, s), day, !!id);
+// Related designs for several saved objects at once, sharing the cache of the single-object hook.
+export function useRelatedMany(ids: string[]) {
+  const online = useOnline();
+  return useQueries({
+    queries: ids.map((id) => ({
+      queryKey: ['related', id],
+      queryFn: async ({ signal }: { signal: AbortSignal }) =>
+        keep(['related', id], relationSchema.array().parse(await related(id, signal))),
+      enabled: online,
+      staleTime: day,
+    })),
+  });
+}
 export function useDesigns(ids: string[]) {
   // Keep archive membership in account-scoped memory. Only public single records may be persisted.
   const unique = [...new Set(ids)].sort(),

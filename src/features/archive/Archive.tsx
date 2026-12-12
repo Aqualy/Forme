@@ -21,21 +21,24 @@ import type { Design } from '@/data/adapters/cleveland';
 import { useDesigns } from '@/data/queries/catalogue';
 import { usePersonal } from '@/data/queries/personal';
 import { useOnline } from '@/data/queries/public';
-import type { Entry } from '@/data/repositories/personal';
+import type { Entry, Pairing } from '@/data/repositories/personal';
 import { EncounterEditor } from '@/features/encounters/EncounterEditor';
 import { EntryActions, EntryBody } from '@/features/encounters/Encounters';
 import { byMonth } from '@/features/encounters/diary';
 import { layout as l, usePalette } from '@/theme';
 import { countLabel, nextSort, pairs, sorts, sortSaved, type Sort } from './order';
+import { Taste } from './Taste';
 
-const views = { saved: 'Saved', diary: 'Diary', lists: 'Lists' } as const;
+const views = { saved: 'Saved', diary: 'Diary', lists: 'Lists', taste: 'Taste' } as const;
 type Section = keyof typeof views;
 type List = NonNullable<ReturnType<typeof usePersonal<'lists'>>['data']>[number];
 type Row =
   | { key: string; kind: 'tiles'; designs: Design[] }
   | { key: string; kind: 'month'; label: string }
   | { key: string; kind: 'entry'; entry: Entry }
-  | { key: string; kind: 'list'; list: List };
+  | { key: string; kind: 'list'; list: List }
+  | { key: string; kind: 'heading'; label: string }
+  | { key: string; kind: 'pairing'; pair: Pairing };
 
 export function Archive() {
   const [view, show] = useState<Section>('saved'),
@@ -45,14 +48,17 @@ export function Archive() {
     c = usePalette();
   const saved = usePersonal('saved'),
     diary = usePersonal('encounters', view === 'diary'),
-    lists = usePersonal('lists', view === 'lists');
-  const state = view === 'saved' ? saved : view === 'diary' ? diary : lists;
+    lists = usePersonal('lists', view === 'lists'),
+    made = usePersonal('pairs', view === 'lists');
+  const state = view === 'diary' ? diary : view === 'lists' ? lists : saved;
   const ids =
     view === 'saved'
       ? saved.data?.map((s) => s.design_id)
       : view === 'diary'
         ? diary.data?.map((e) => e.design_id)
-        : undefined;
+        : view === 'lists'
+          ? made.data?.flatMap((p) => [p.first_id, p.second_id])
+          : undefined;
   const designs = useDesigns(ids ?? []),
     index = new Map(designs.data?.map((d) => [d.id, d]));
   const kept = (ids ?? []).flatMap((id) => index.get(id) ?? []);
@@ -68,11 +74,22 @@ export function Archive() {
             { key: month.key, kind: 'month', label: month.label },
             ...month.entries.map((entry): Row => ({ key: entry.id, kind: 'entry', entry })),
           ])
-        : (lists.data ?? []).map((list) => ({ key: list.id, kind: 'list', list }));
-  const loaded = !!state.data && (view === 'lists' || !ids?.length || !!designs.data);
+        : view === 'lists'
+          ? [
+              ...(lists.data ?? []).map((list): Row => ({ key: list.id, kind: 'list', list })),
+              ...(lists.data && made.data
+                ? [{ key: 'pairings', kind: 'heading', label: 'Your pairings' } as Row]
+                : []),
+              ...(made.data ?? []).map((pair): Row => ({ key: pair.id, kind: 'pairing', pair })),
+            ]
+          : [];
+  const loaded =
+    view !== 'taste' && !!state.data && (view === 'lists' || !ids?.length || !!designs.data);
   function refresh() {
     if (!online) return;
     void state.refetch();
+    if (view === 'lists') void made.refetch();
+    if (view === 'taste') void diary.refetch();
     if (ids?.length) void designs.refetch();
   }
   return (
@@ -124,6 +141,14 @@ export function Archive() {
                 <Icon name="sort" />
               </Hit>
             ) : null}
+            {view === 'saved' && kept.length > 1 ? (
+              <Button
+                icon="plus"
+                label="Create a pairing"
+                disabled={!online}
+                onPress={() => router.push({ pathname: '/pairing/[id]', params: { id: 'new' } })}
+              />
+            ) : null}
             {view === 'lists' ? (
               <Button
                 icon="plus"
@@ -132,7 +157,21 @@ export function Archive() {
                 onPress={() => router.push({ pathname: '/collection/[id]', params: { id: 'new' } })}
               />
             ) : null}
-            {!online || state.error || !state.data ? <Fetch state={state} /> : null}
+            {view === 'taste' ? <Taste /> : null}
+            {view !== 'taste' && (!online || state.error || !state.data) ? (
+              <Fetch state={state} />
+            ) : null}
+            {view === 'lists' && lists.data?.length === 0 && made.data ? (
+              <T tone="secondary">
+                No collections yet. Group designs you saved under a name of your own.
+              </T>
+            ) : null}
+            {view === 'lists' && online && made.isError ? (
+              <ErrorState
+                message="Your pairings could not be loaded."
+                retry={() => made.refetch()}
+              />
+            ) : null}
             {online && state.data && designs.isError ? (
               <ErrorState
                 message="These designs could not be loaded."
@@ -178,6 +217,45 @@ export function Archive() {
               </View>
             );
           if (item.kind === 'month') return <Kicker>{item.label}</Kicker>;
+          if (item.kind === 'heading')
+            return (
+              <View style={[l.group, { marginTop: 16 }]}>
+                <Kicker>{item.label}</Kicker>
+                {made.data?.length === 0 ? (
+                  <T tone="secondary">
+                    Connect two saved designs in your own words from Saved → Create a pairing.
+                  </T>
+                ) : null}
+              </View>
+            );
+          if (item.kind === 'pairing') {
+            const { pair } = item,
+              a = index.get(pair.first_id)?.title,
+              b = index.get(pair.second_id)?.title;
+            const name = a && b ? a + ' × ' + b : 'Pairing';
+            return (
+              <>
+                <Hit
+                  label={'Open pairing ' + name}
+                  style={l.between}
+                  onPress={() =>
+                    router.push({ pathname: '/pairing/[id]', params: { id: pair.id } })
+                  }
+                >
+                  <View style={[l.fill, { gap: 3 }]}>
+                    <T kind="label" numberOfLines={2}>
+                      {name}
+                    </T>
+                    <T kind="meta" tone="secondary" numberOfLines={2}>
+                      {pair.connection}
+                    </T>
+                  </View>
+                  <Icon name="next" />
+                </Hit>
+                <Line />
+              </>
+            );
+          }
           if (item.kind === 'list') {
             const { list } = item;
             return (
