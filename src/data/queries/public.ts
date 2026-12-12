@@ -1,13 +1,26 @@
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import NetInfo from '@react-native-community/netinfo';
-import { QueryClient, useQuery, onlineManager, focusManager } from '@tanstack/react-query';
+import {
+  QueryCache,
+  QueryClient,
+  hashKey,
+  useQuery,
+  onlineManager,
+  focusManager,
+} from '@tanstack/react-query';
 import { SQLiteStorage } from 'expo-sqlite/kv-store';
 import { designSchema, uuid } from '../adapters/cleveland';
 import { getMuseum, searchMuseum } from '../repositories/cleveland';
 import type { ZodType } from 'zod';
 
 export const queries = new QueryClient({
+  queryCache: new QueryCache({
+    // A paginated refresh can fail halfway through. Persist only complete, successful results.
+    onSuccess(data, { queryKey }) {
+      if (queryKey[0] === 'index') void keep(queryKey, data);
+    },
+  }),
   defaultOptions: {
     queries: { retry: false, staleTime: 5 * 60_000, refetchOnReconnect: 'always' },
     mutations: { retry: false, networkMode: 'always' },
@@ -43,7 +56,7 @@ export function useDebounced<T>(value: T) {
 const cache = new SQLiteStorage('public-v1.db');
 export const day = 86400000;
 export function seed<T>(key: readonly unknown[], schema: ZodType<T>) {
-  const id = uuid(JSON.stringify(key));
+  const id = uuid(hashKey(key));
   try {
     const item = JSON.parse(cache.getItemSync(id) ?? 'null');
     if (item && Number.isFinite(item.at))
@@ -55,7 +68,7 @@ export function seed<T>(key: readonly unknown[], schema: ZodType<T>) {
 }
 export async function keep<T>(key: readonly unknown[], data: T) {
   try {
-    await cache.setItemAsync(uuid(JSON.stringify(key)), JSON.stringify({ data, at: Date.now() }));
+    await cache.setItemAsync(uuid(hashKey(key)), JSON.stringify({ data, at: Date.now() }));
   } catch {
     /* Public caching is optional. */
   }

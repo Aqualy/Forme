@@ -17,7 +17,7 @@ import {
   type Filters,
   type Cursor,
 } from '../repositories/catalogue';
-import { day, usePublic, useOnline, keep, seed, queries } from './public';
+import { day, usePublic, useOnline, seed, queries } from './public';
 
 export const useIssues = () => usePublic(['issues'], issueSchema.array(), publishedIssues);
 export const useFacets = () => usePublic(['facets'], facetSchema.array(), facets, day);
@@ -42,10 +42,20 @@ export function useDesigns(ids: string[]) {
     },
   });
 }
-const stored = z.object({
-  pages: resultSchema.array().array(),
-  pageParams: z.array(z.object({ after_id: z.string(), after_rank: z.number() }).nullish()),
-});
+const stored = z
+  .object({
+    pages: resultSchema.array().max(batchSize).array().min(1),
+    pageParams: z.array(z.object({ after_id: z.uuid(), after_rank: z.number().int() }).nullish()),
+  })
+  .refine(
+    ({ pages, pageParams }) =>
+      pages.length === pageParams.length &&
+      pageParams.every((cursor, i) => {
+        if (i === 0) return cursor == null;
+        const last = pages[i - 1].at(-1);
+        return !!last && cursor?.after_id === last.document.id && cursor.after_rank === last.score;
+      }),
+  );
 export function useResults(term: string, filters: Filters, enabled = true) {
   const online = useOnline(),
     key = ['index', term, filters] as const;
@@ -54,11 +64,7 @@ export function useResults(term: string, filters: Filters, enabled = true) {
     queryKey: key,
     initialPageParam: undefined as Cursor,
     enabled: enabled && online && term.length !== 1,
-    queryFn: async ({ pageParam, signal }) => {
-      const page = await search(term, filters, pageParam, signal);
-      if (!pageParam) await keep(key, { pages: [page], pageParams: [null] });
-      return page;
-    },
+    queryFn: ({ pageParam, signal }) => search(term, filters, pageParam, signal),
     getNextPageParam: (page) => {
       const end = page.at(-1);
       return page.length === batchSize && end
