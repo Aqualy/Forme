@@ -1,0 +1,7 @@
+{
+  "imports": {
+    "zod": "npm:zod@4.6.7",
+    "@noble/hashes/sha2.js": "npm:@noble/hashes@2.5.0/sha2.js",
+    "@noble/hashes/utils.js": "npm:@noble/hashes@2.5.0/utils.js"
+  }
+}

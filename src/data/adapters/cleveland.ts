@@ -168,13 +168,13 @@ const cma = z.object({
 });
 function classify({ type, title, id }: z.infer<typeof cma>): Discipline | null {
   if (
-    [143846, 129201, 168002, 135515, 167974].includes(id) ||
+    [143846, 129201, 168002, 167974].includes(id) ||
     (/^(poster for|advertising poster)/i.test(title) && /print|drawing/i.test(type))
   )
     return 'Posters';
   if (/^(photograph|painting|sculpture)$/i.test(type)) return null;
   if (
-    /\b(chair|settee|table|cabinet|dresser|desk|bookcase|stool|seats?|wardrobe|chest|bench|sofa|sideboard|bed|couch)\b/i.test(
+    /\b(chair|armchair|settee|table|worktable|cabinet|dresser|desk|bookcases?|stool|seats?|wardrobe|chest|bench|sofa|sideboard|bed|couch)\b/i.test(
       title,
     ) &&
     /furniture/i.test(type) &&
@@ -186,7 +186,7 @@ function classify({ type, title, id }: z.infer<typeof cma>): Discipline | null {
     /\b(teapot|coffeepot|coffee pot|kettle|clock|lamp|desk fan|folding fan|tea service|coffee service|toaster|tureen|pitcher|ewer|candlestick|spoon|fork|saucer|box|vessel|cup|bottle|goblet|flask|salver|tray|watch)\b/i.test(
       title,
     ) &&
-    !/^lid|fragment|study|portrait|with a |woman|man |drawing/i.test(title) &&
+    !/^lid|fragment|study|portrait|^woman|^man |drawing/i.test(title) &&
     !/drawing|print/i.test(type)
   )
     return 'Industrial and product design';
@@ -209,7 +209,7 @@ function classify({ type, title, id }: z.infer<typeof cma>): Discipline | null {
   )
     return 'Graphic design';
   if (
-    /\b(vase|tile|wallpaper|wall hanging|platter|bowl|plate|fan|screen|mirror|brooch|comb|plaque|bracelet)\b/i.test(
+    /\b(vase|tile|wallpaper|wall hanging|platter|dish|bowl|plate|fan|screen|mirror|brooch|comb|plaque|bracelet)\b/i.test(
       title,
     ) &&
     !/drawing|print/i.test(type)

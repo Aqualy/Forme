@@ -1,0 +1,169 @@
+# Catalogue coverage
+
+335 verified designs. Each row has an institutional ID, a primary image, an image credit and a rights link.
+
+- Architecture · 22
+- Decorative and material design · 50
+- Editorial design · 67
+- Furniture · 48
+- Graphic design · 10
+- Industrial and product design · 59
+- Packaging · 1
+- Posters · 5
+- Textiles · 71
+- Typography · 2
+
+- cleveland · 206
+- commons · 3
+- cooper_hewitt · 126
+
+- CC0 · 333
+- Public domain · 2
+
+3 complete issues, 18 distinct issue designs and 22 cross-disciplinary connections.
+
+## Reconciliation candidates
+
+141 candidates. No automatic merges. Retain the source identities until an edition-level match can be established.
+
+- chndm_1921-6-216-28 / chndm_1921-6-233-5 · title, date, material
+- chndm_1921-6-216-28 / chndm_1921-6-216-51 · maker, title, date, material
+- chndm_1921-6-216-28 / chndm_1921-6-282-30 · title, date, material
+- chndm_1921-6-216-28 / chndm_1921-6-479-13 · maker, title, material
+- chndm_1921-6-216-28 / chndm_1921-6-216-124 · maker, title, date, material
+- chndm_1921-6-216-28 / chndm_1921-6-498-2 · title, date, material
+- chndm_1921-6-216-28 / chndm_1921-6-281-62 · title, date, material
+- chndm_1921-6-233-5 / chndm_1921-6-216-51 · title, date, material
+- chndm_1921-6-233-5 / chndm_1921-6-282-30 · title, date, material
+- chndm_1921-6-233-5 / chndm_1921-6-216-124 · title, date, material
+- chndm_1921-6-233-5 / chndm_1921-6-281-62 · title, date, material
+- chndm_1921-6-233-5 / chndm_1921-6-233-10 · maker, title, material
+- chndm_1981-28-381 / chndm_1981-28-376 · title, date, material
+- chndm_1981-28-381 / chndm_1981-28-445 · title, date, material
+- chndm_1981-28-381 / chndm_1981-28-374 · title, date, material
+- 151835 / 95022 · title, date, material
+- chndm_1921-6-216-51 / chndm_1921-6-282-30 · title, date, material
+- chndm_1921-6-216-51 / chndm_1921-6-479-13 · maker, title, material
+- chndm_1921-6-216-51 / chndm_1921-6-216-124 · maker, title, date, material
+- chndm_1921-6-216-51 / chndm_1921-6-498-2 · title, date, material
+- chndm_1921-6-216-51 / chndm_1921-6-281-62 · title, date, material
+- chndm_1921-6-282-30 / chndm_1921-6-281-2 · maker, title, material
+- chndm_1921-6-282-30 / chndm_1921-6-216-124 · title, date, material
+- chndm_1921-6-282-30 / chndm_1921-6-498-2 · title, date, material
+- chndm_1921-6-282-30 / chndm_1921-6-281-62 · maker, title, date, material
+- chndm_1921-6-282-30 / chndm_1921-6-219-1 · title, date, material
+- 101147 / 101145 · title, date, material
+- 101147 / 101143 · title, date, material
+- chndm_1941-69-152 / chndm_1971-50-171 · title, date, material
+- chndm_1941-69-152 / chndm_1981-28-445 · title, date, material
+- chndm_1938-88-2312 / chndm_1938-88-2320 · maker, title, date
+- chndm_1921-6-281-2 / chndm_1921-6-281-62 · maker, title, material
+- 155659 / 170257 · title, date, material
+- chndm_1945-55-34 / chndm_1945-55-27 · maker, title, date, material
+- 154214 / 152787 · title, date, material
+- chndm_1921-6-389-124 / chndm_1921-6-499-1 · title, date, material
+- 447755 / 519488 · authority, maker, title, date, material
+- chndm_1979-91-1219 / chndm_1979-91-942 · maker, title, date, material
+- chndm_1979-91-1219 / chndm_1979-91-727 · title, date, material
+- chndm_1979-91-1219 / chndm_1979-91-960 · maker, title, date, material
+- chndm_1979-91-1219 / chndm_1979-91-622 · title, date, material
+- chndm_1979-91-1219 / chndm_1979-91-1192 · maker, title, date, material
+- chndm_1979-91-1219 / chndm_1979-91-1141 · title, date, material
+- chndm_1979-91-1219 / chndm_1979-91-1196 · title, date, material
+- chndm_1979-91-1219 / chndm_1979-91-625 · title, date, material
+- chndm_1979-91-1219 / chndm_1979-91-741 · maker, title, date, material
+- chndm_1979-91-1219 / chndm_1979-91-662 · title, date, material
+- chndm_1979-91-1219 / chndm_1979-91-1254 · title, date, material
+- chndm_1981-28-104 / chndm_1971-50-171 · title, date, material
+- chndm_1981-28-104 / chndm_1981-28-445 · title, date, material
+- chndm_1981-28-104 / chndm_1981-28-374 · title, date, material
+- chndm_1979-91-942 / chndm_1979-91-727 · title, date, material
+- chndm_1979-91-942 / chndm_1979-91-960 · maker, title, date, material
+- chndm_1979-91-942 / chndm_1979-91-622 · title, date, material
+- chndm_1979-91-942 / chndm_1979-91-1192 · maker, title, date, material
+- chndm_1979-91-942 / chndm_1979-91-1141 · title, date, material
+- chndm_1979-91-942 / chndm_1979-91-1196 · title, date, material
+- chndm_1979-91-942 / chndm_1979-91-625 · title, date, material
+- chndm_1979-91-942 / chndm_1979-91-741 · maker, title, date, material
+- chndm_1979-91-942 / chndm_1979-91-662 · title, date, material
+- chndm_1979-91-942 / chndm_1979-91-1254 · title, date, material
+- chndm_1921-6-479-13 / chndm_1921-6-216-124 · maker, title, material
+- chndm_1981-28-376 / chndm_1971-50-171 · title, date, material
+- chndm_1981-28-376 / chndm_1981-28-445 · title, date, material
+- chndm_1981-28-376 / chndm_1981-28-374 · title, date, material
+- 703448 / 703450 · title, date, material
+- chndm_1935-12-1-16 / chndm_1935-12-1-19 · title, date, material
+- 447721 / 519544 · authority, maker, title, date, material
+- chndm_1979-91-727 / chndm_1979-91-960 · title, date, material
+- chndm_1979-91-727 / chndm_1979-91-622 · title, date, material
+- chndm_1979-91-727 / chndm_1979-91-1192 · title, date, material
+- chndm_1979-91-727 / chndm_1979-91-1141 · title, date, material
+- chndm_1979-91-727 / chndm_1979-91-1196 · title, date, material
+- chndm_1979-91-727 / chndm_1979-91-625 · title, date, material
+- chndm_1979-91-727 / chndm_1979-91-741 · title, date, material
+- chndm_1979-91-727 / chndm_1979-91-662 · title, date, material
+- chndm_1979-91-727 / chndm_1979-91-1254 · title, date, material
+- 102115 / 101142 · title, date, material
+- chndm_1979-91-960 / chndm_1979-91-622 · title, date, material
+- chndm_1979-91-960 / chndm_1979-91-1192 · maker, title, date, material
+- chndm_1979-91-960 / chndm_1979-91-1141 · title, date, material
+- chndm_1979-91-960 / chndm_1979-91-1196 · title, date, material
+- chndm_1979-91-960 / chndm_1979-91-625 · title, date, material
+- chndm_1979-91-960 / chndm_1979-91-741 · maker, title, date, material
+- chndm_1979-91-960 / chndm_1979-91-662 · title, date, material
+- chndm_1979-91-960 / chndm_1979-91-1254 · title, date, material
+- 107877 / 107878 · title, date, material
+- chndm_1941-69-97 / chndm_1971-50-171 · title, date, material
+- chndm_1941-69-97 / chndm_1981-28-445 · title, date, material
+- chndm_1976-100-57 / chndm_1971-50-171 · title, date, material
+- chndm_1976-100-57 / chndm_1981-28-445 · title, date, material
+- 127221 / 679331 · authority, maker, title, date, material
+- chndm_1979-91-622 / chndm_1979-91-1192 · title, date, material
+- chndm_1979-91-622 / chndm_1979-91-1141 · title, date, material
+- chndm_1979-91-622 / chndm_1979-91-1196 · title, date, material
+- chndm_1979-91-622 / chndm_1979-91-625 · title, date, material
+- chndm_1979-91-622 / chndm_1979-91-741 · title, date, material
+- chndm_1979-91-622 / chndm_1979-91-662 · maker, title, date, material
+- chndm_1979-91-622 / chndm_1979-91-1254 · title, date, material
+- 519586 / 447766 · authority, maker, title, date, material
+- chndm_2016-9-2 / chndm_1920-19-38 · title, date, material
+- 123679 / 125700 · title, date, material
+- 519504 / 447764 · authority, maker, title, date, material
+- chndm_1979-91-1192 / chndm_1979-91-1141 · title, date, material
+- chndm_1979-91-1192 / chndm_1979-91-1196 · title, date, material
+- chndm_1979-91-1192 / chndm_1979-91-625 · title, date, material
+- chndm_1979-91-1192 / chndm_1979-91-741 · maker, title, date, material
+- chndm_1979-91-1192 / chndm_1979-91-662 · title, date, material
+- chndm_1979-91-1192 / chndm_1979-91-1254 · title, date, material
+- chndm_1971-50-171 / chndm_1981-28-135 · title, date, material
+- chndm_1971-50-171 / chndm_1981-28-445 · title, date, material
+- chndm_1971-50-171 / chndm_1941-69-79 · title, date, material
+- chndm_1921-6-216-124 / chndm_1921-6-498-2 · title, date, material
+- chndm_1921-6-216-124 / chndm_1921-6-281-62 · title, date, material
+- chndm_1984-84-10 / chndm_1966-3-18 · maker, title, material
+- chndm_1981-28-135 / chndm_1981-28-445 · title, date, material
+- chndm_1921-6-498-2 / chndm_1921-6-281-62 · title, date, material
+- 519556 / 519558 · authority, maker, title, date, material
+- 101145 / 101143 · title, date, material
+- chndm_1981-28-445 / chndm_1981-28-374 · title, date, material
+- chndm_1921-6-281-62 / chndm_1921-6-219-1 · title, date, material
+- chndm_1979-91-1141 / chndm_1979-91-1196 · title, date, material
+- chndm_1979-91-1141 / chndm_1979-91-625 · title, date, material
+- chndm_1979-91-1141 / chndm_1979-91-741 · title, date, material
+- chndm_1979-91-1141 / chndm_1979-91-662 · title, date, material
+- chndm_1979-91-1141 / chndm_1979-91-1254 · title, date, material
+- chndm_1921-6-341-19 / chndm_1921-6-333-7 · maker, title, material
+- chndm_1979-91-1196 / chndm_1979-91-625 · title, date, material
+- chndm_1979-91-1196 / chndm_1979-91-741 · title, date, material
+- chndm_1979-91-1196 / chndm_1979-91-662 · title, date, material
+- chndm_1979-91-1196 / chndm_1979-91-1254 · title, date, material
+- chndm_1981-28-374 / chndm_1941-69-79 · title, date, material
+- chndm_1979-91-625 / chndm_1979-91-741 · title, date, material
+- chndm_1979-91-625 / chndm_1979-91-662 · title, date, material
+- chndm_1979-91-625 / chndm_1979-91-1254 · maker, title, date, material
+- chndm_1979-91-741 / chndm_1979-91-662 · title, date, material
+- chndm_1979-91-741 / chndm_1979-91-1254 · title, date, material
+- 447720 / 519486 · authority, maker, title, date, material
+- chndm_1921-6-499-1 / chndm_1921-6-382-7 · title, date, material
+- chndm_1979-91-662 / chndm_1979-91-1254 · title, date, material
+- 447717 / 519519 · authority, maker, title, date, material

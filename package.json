@@ -60,7 +60,8 @@
     "lint": "expo lint",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "test:db": "node scripts/test-db.mjs"
+    "test:db": "node scripts/test-db.mjs",
+    "catalogue": "tsx scripts/catalogue.ts"
   },
   "private": true
 }

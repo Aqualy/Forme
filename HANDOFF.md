@@ -14,6 +14,8 @@ Tiebo explicitly started implementation on 11 December. Work only in Forme. Chec
 
 - 1196d54 · Stage 4. Four migrations applied, generated types, npm run test:db and hosted RLS probes passed. Recheck account sessions with seeded data. Two temporary test accounts reserved for QA. Next · Prepare, probe and reconcile the launch catalogue.
 
+- a519bc2 · Stage 5. Email sign-in, cold restore, sign-out and Expo Go callback construction tested. Browser consent and physical device testing pending. No new schema. Next · Browse Attention and test saved state against the seeded designs.
+
 ## Original restart context (superseded by the start instruction)
 
 # Forme restart handoff | 11 December 2026
