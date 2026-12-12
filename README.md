@@ -2,7 +2,17 @@
 
 A personal design archive for iOS and Android. The project pairs real objects from different disciplines and invites the reader to study what connects them.
 
-**Implementation in progress.** Read [HANDOFF.md](HANDOFF.md) for what runs today, the next feature and the test record. [PLAN.md](PLAN.md) is the living specification. The [original](https://github.com/Aqualy/Forme/blob/dcfc9d8307bbdb7394414a17f48906a66a7f971b/PLAN.md) is preserved in Git.
+**All planned features are implemented and were checked on an Android emulator.** The design review with real participants, the iPhone rehearsal and the submission artefacts are still open. Read [HANDOFF.md](HANDOFF.md) for the evidence behind each stage and what remains. [PLAN.md](PLAN.md) is the living specification. The [original](https://github.com/Aqualy/Forme/blob/dcfc9d8307bbdb7394414a17f48906a66a7f971b/PLAN.md) is preserved in Git.
+
+## What it does
+
+- **Discover** presents three editorial issues. Each pairs two real designs around one question and remembers where you stopped.
+- **Explore** searches 335 curated designs by title, creator, material and discipline in English or Dutch, filters them by discipline, collection and year, and shows live Cleveland Museum of Art matches in their own section.
+- **Object pages** show the uncropped image with zoom, source, accession number, rights, related designs with reasons and your own encounters.
+- **Log** records a date, a half-star rating, an observation, up to three qualities and where you saw the design.
+- **Archive** holds your saved designs, a monthly diary, ordered collections, your own pairings and a Taste summary that appears after five encounters. Recommendations name the saved design and the reason behind them.
+- **Sharing** a pairing sends titles and source links. Your writing is included only when you choose it.
+- Everything personal is private to the account, stored in Supabase with row-level security and available on any device you sign in on. Loaded content stays readable offline and changes pause until you reconnect.
 
 ## Run on a phone
 
@@ -13,6 +23,7 @@ Use Node.js 24 and npm 11 with the committed lockfile. The development machine u
 3. Run `npx expo start --go`. Connect a phone with an SDK 58 compatible Expo Go to the same network and scan the QR code. Press `a` with an Android emulator running. For a development build, see [build profiles](eas.json) and [setup](docs/SETUP.md).
 4. Sign in with an authorised test account or create one. For Google, verify the current runtime return URI and the separate Google callback as described in [setup](docs/SETUP.md). The emulator loopback URI works only with local port forwarding. Retest after a network change.
 5. In Explore, search for `poster`, open the Lembrée Gallery poster, inspect the image and follow its museum credit. Pull to refresh. Toggle airplane mode after loading, check that the cached record and offline notice remain visible, then reconnect.
+6. Follow the numbered walkthrough in [testing](docs/TESTING.md) for logging, the archive, collections, pairings, sharing and Taste.
 
 ## Data
 
