@@ -19,6 +19,8 @@ From the repository root, install the lockfile with `npm ci` on a new checkout. 
 7. In Archive check Saved and change its order, then open Lists, open the collection, choose Edit, add a saved design, move it up and save. Reopen the collection and confirm the order. Sign in on a second device and confirm the same favourites, entry, rating and order.
 8. In Archive → Settings choose Dark, close the app completely and reopen it. The Archive tab and dark appearance should return. Choose Delete saved activity and cancel, then confirm nothing changed. Only confirm the deletion with a disposable account.
 9. Turn on airplane mode. Saved, Diary and Lists keep what was loaded and show the offline notice, and Log, Edit, Delete and New collection are unavailable. Reconnect and pull to refresh.
+10. With two saved designs open Archive → Saved → Create a pairing. Choose both, write the connection and save. Choose Share pairing and read the preview: it should hold both titles and source links without your writing. Go back, choose Include my observation and share again to see the text added. Cancel the share sheet each time unless you mean to send it.
+11. Open Archive → Taste with fewer than five entries and confirm the progress explanation. After the fifth entry, pull to refresh and compare every count with the diary. Check that each suggestion under From what you saved names the saved design and a reason, and that saved designs are never suggested.
 
 ## Automated checks
 

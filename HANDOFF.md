@@ -1,6 +1,6 @@
 # Forme handoff · 12 December 2026
 
-**Resume at Stage 9. The personal archive is verified on Android. Build pairings, sharing, Taste and recommendations.** Tiebo already authorised continuing the whole plan autonomously, maintaining PLAN.md and pushing verified milestones to [Aqualy/Forme](https://github.com/Aqualy/Forme) on `main`. Work only in Forme. No external submission or messaging is authorised. Verify current state before changing it.
+**Resume at Stages 10–11. All planned features exist and were checked on Android. The design review needs real participants and nothing has run on the iPhone.** Tiebo already authorised continuing the whole plan autonomously, maintaining PLAN.md and pushing verified milestones to [Aqualy/Forme](https://github.com/Aqualy/Forme) on `main`. Work only in Forme. No external submission or messaging is authorised. Verify current state before changing it.
 
 ## Fresh-session instruction
 
@@ -30,8 +30,9 @@
 | 7 reader | `473fa44` | Discover, issue detail, editorial spread, progress and catalogue/live object routing implemented. TypeScript and lint passed, existing 16 Jest tests passed during integration. No schema changes. Native verification pending. |
 | 7 Explore | `63a456d` | Catalogue index, filters, grid and compact layouts, creator pages and live section checked on the Android emulator, including synonym and accent-free search, pagination, state after returning, a live object and airplane mode. 22 Jest tests passed. No schema changes. iPhone and large-text Explore checks pending. |
 | 8 archive | `7b55e23` `f2e5503` `d1e134a` | Settings with last tab, log sheet, encounters on the object page, Saved, Diary and ordered collections checked on the Android emulator and read back from a second client. 32 Jest tests passed. No schema changes. iOS date picker, stars and screen reader checks pending. Clear activity was cancelled on the device, not confirmed. |
+| 9 features | `9302abe` | Pairings, opt-in sharing, Taste and explained recommendations checked on the Android emulator. Share sheet opened and dismissed, nothing sent. Pairing privacy confirmed from a second account. 35 Jest tests passed. No schema changes. |
 
-**Current screen coverage** — Welcome, auth, protected tabs, Discover, Explore, creator pages, catalogue and live details, logging, Archive with Saved, Diary and Lists, collection editing and Settings were exercised on Android. Pairings, sharing, Taste and recommendations are not built. Nothing has run on the iPhone. Do not mark the remaining screens complete based on their tables, hooks or wireframes.
+**Current screen coverage** — Every planned screen was exercised on Android: welcome, auth, Discover, Explore, creator pages, catalogue and live details, logging, Archive with Saved, Diary, Lists and Taste, collection and pairing screens, sharing and Settings. Nothing has run on the iPhone. Google consent, confirmation and recovery email delivery, VoiceOver and TalkBack are unverified.
 
 ## Next implementation steps
 
@@ -39,7 +40,7 @@
 2. A second Metro in watch mode on port 8082 with `adb -e reverse tcp:8082 tcp:8082` worked alongside the CI-mode server on 8081. Email login does not depend on the port. The Google return URL does.
 3. Stage 8 code lives in `src/features/archive` and `src/features/encounters`. The device account holds one De Stijl entry, two favourites and the collection Red signals for demo evidence. `.work/check-archive.mjs` reads that state from a second client without changing it.
 4. Repeat the Stage 8 walkthrough in [testing](docs/TESTING.md) on the iPhone, including the compact date picker, the star glyphs and VoiceOver on the rating control.
-5. Stage 9 covers private two-design pairings, an opt-in observation in the native share sheet, progressive Taste after five encounters and deterministic recommendations from real saves. Test all reasons, aggregates and sharing defaults.
+5. Stage 9 logic is in `src/features/archive/insight.ts` with `Pairing.tsx` and `Taste.tsx`. The device account holds five diary entries, one pairing and one collection as demo state. `.work/seed-taste.mjs` added four of those entries and should not be run again.
 6. Stages 10–12 need genuine [review](docs/REVIEW.md), accessibility, offline, large text, performance and platform QA, a real phone rehearsal, final exports, Android preview where available, nine-minute presentation, backup recording, README and a clean source ZIP tested after extraction. Follow PLAN 18 for the exact demo. Keep review fields empty until real participants respond.
 7. For each working increment, inspect the diff, run relevant checks, test on the emulator, update the PLAN ledger and this file, commit and push. Record the commit, database changes, tests, phone steps, deviations and unknowns. Keep app UI, business logic and data access separate. Use only approved real data in the application.
 
